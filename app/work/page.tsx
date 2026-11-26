@@ -1,6 +1,7 @@
 "use client"
 
 import React, { useState, useEffect, useRef } from "react"
+import Link from "next/link"
 import Header from "@/components/header"
 import Footer from "@/components/footer"
 import "@/styles/work.css"
@@ -127,31 +128,55 @@ const skillsData = [
 
 export default function PortfolioPage() {
   const [filter, setFilter] = useState("all");
-  const [coords, setCoords] = useState({ x: 0, y: 0 });
-  const [ringCoords, setRingCoords] = useState({ x: 0, y: 0 });
+  const [copiedEmail, setCopiedEmail] = useState(false);
   const cursorRef = useRef<HTMLDivElement>(null);
   const cursorRingRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      setCoords({ x: e.clientX, y: e.clientY });
-    };
-    window.addEventListener("mousemove", handleMouseMove);
-    return () => window.removeEventListener("mousemove", handleMouseMove);
-  }, []);
+  const handleCopyEmail = () => {
+    if (typeof navigator !== "undefined" && navigator.clipboard) {
+      navigator.clipboard.writeText("alexakerele24@gmail.com");
+      setCopiedEmail(true);
+      setTimeout(() => setCopiedEmail(false), 2200);
+    }
+  };
 
   useEffect(() => {
-    let requestRef: number;
+    const isFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (!isFinePointer) return;
+
+    let mouseX = 0;
+    let mouseY = 0;
+    let ringX = 0;
+    let ringY = 0;
+    let requestRef = 0;
+
+    const handleMouseMove = (e: MouseEvent) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      if (cursorRef.current) {
+        cursorRef.current.style.left = `${mouseX}px`;
+        cursorRef.current.style.top = `${mouseY}px`;
+      }
+    };
+
     const animate = () => {
-      setRingCoords(prev => ({
-        x: prev.x + (coords.x - prev.x) * 0.15,
-        y: prev.y + (coords.y - prev.y) * 0.15
-      }));
+      ringX += (mouseX - ringX) * 0.15;
+      ringY += (mouseY - ringY) * 0.15;
+      if (cursorRingRef.current) {
+        cursorRingRef.current.style.left = `${ringX}px`;
+        cursorRingRef.current.style.top = `${ringY}px`;
+      }
       requestRef = requestAnimationFrame(animate);
     };
+
+    window.addEventListener("mousemove", handleMouseMove);
     requestRef = requestAnimationFrame(animate);
-    return () => cancelAnimationFrame(requestRef);
-  }, [coords]);
+
+    return () => {
+      window.removeEventListener("mousemove", handleMouseMove);
+      cancelAnimationFrame(requestRef);
+    };
+  }, []);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -162,12 +187,12 @@ export default function PortfolioPage() {
           }
         });
       },
-      { threshold: 0.1 }
+      { threshold: 0.08 }
     );
 
     document.querySelectorAll(".rv").forEach((el) => observer.observe(el));
     return () => observer.disconnect();
-  }, []);
+  }, [filter]);
 
   const filteredProjects = projectsData.filter(p => filter === "all" || p.cats.includes(filter));
 
@@ -176,12 +201,10 @@ export default function PortfolioPage() {
       <div 
         ref={cursorRef}
         className="cursor" 
-        style={{ left: `${coords.x}px`, top: `${coords.y}px` }}
       ></div>
       <div 
         ref={cursorRingRef}
         className="cursor-ring" 
-        style={{ left: `${ringCoords.x}px`, top: `${ringCoords.y}px` }}
       ></div>
 
       <div className="mesh m1"></div>
@@ -240,35 +263,52 @@ export default function PortfolioPage() {
         <section className="projects-section">
           <div className="wrap">
             <div className="grid">
-              {filteredProjects.map((p, idx) => (
-                <a 
-                  key={p.id} 
-                  href={p.link} 
-                  className={`pc ${p.size} rv d${(idx % 4) + 1}`}
-                  target={p.external ? "_blank" : undefined}
-                >
-                  <div className="pc-img">
-                    <span className="pc-num-overlay">{p.num}</span>
-                    <span className={`pc-type-overlay ${p.typeClass}`}>{p.type}</span>
-                    {p.img ? (
-                      <img src={p.img} alt={p.name} />
-                    ) : (
-                      <span className="pc-img-placeholder" style={p.emo === "🔒" ? {fontSize: "56px"} : {}}>{p.emo}</span>
-                    )}
-                  </div>
-                  <div className="pc-body">
-                    <div>
-                      <div className="pc-name">{p.name}</div>
-                      <p className="pc-desc">{p.desc}</p>
-                      <div className="pc-tags">
-                        {p.tags.map(tag => <span key={tag} className="pc-tag">{tag}</span>)}
-                      </div>
+              {filteredProjects.map((p, idx) => {
+                const cardContent = (
+                  <>
+                    <div className="pc-img">
+                      <span className="pc-num-overlay">{p.num}</span>
+                      <span className={`pc-type-overlay ${p.typeClass}`}>{p.type}</span>
+                      {p.img ? (
+                        <img src={p.img} alt={p.name} loading="lazy" />
+                      ) : (
+                        <span className="pc-img-placeholder" style={p.emo === "🔒" ? {fontSize: "56px"} : {}}>{p.emo}</span>
+                      )}
                     </div>
-                    <span className="pc-link">{p.linkText}</span>
-                  </div>
-                  {p.external && <span className="ext-badge">↗</span>}
-                </a>
-              ))}
+                    <div className="pc-body">
+                      <div>
+                        <div className="pc-name">{p.name}</div>
+                        <p className="pc-desc">{p.desc}</p>
+                        <div className="pc-tags">
+                          {p.tags.map(tag => <span key={tag} className="pc-tag">{tag}</span>)}
+                        </div>
+                      </div>
+                      <span className="pc-link">{p.linkText}</span>
+                    </div>
+                    {p.external && <span className="ext-badge">↗</span>}
+                  </>
+                );
+
+                return p.external ? (
+                  <a 
+                    key={p.id} 
+                    href={p.link} 
+                    className={`pc ${p.size} rv d${(idx % 4) + 1}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {cardContent}
+                  </a>
+                ) : (
+                  <Link
+                    key={p.id}
+                    href={p.link}
+                    className={`pc ${p.size} rv d${(idx % 4) + 1}`}
+                  >
+                    {cardContent}
+                  </Link>
+                );
+              })}
             </div>
           </div>
         </section>
@@ -313,6 +353,9 @@ export default function PortfolioPage() {
             <p className="cta-sub">I'm currently open to new opportunities and interesting projects.</p>
             <div style={{ display: "flex", gap: "12px", justifyContent: "center", flexWrap: "wrap" }}>
               <a href="mailto:alexakerele24@gmail.com" className="btn-glow">Get In Touch</a>
+              <button type="button" onClick={handleCopyEmail} className="btn-glass" aria-label="Copy email address">
+                {copiedEmail ? "Email Copied ✓" : "Copy Email"}
+              </button>
               <a href="https://www.linkedin.com/in/alexanderakerele" target="_blank" rel="noopener noreferrer" className="btn-glass">Connect on LinkedIn ↗</a>
             </div>
           </div>

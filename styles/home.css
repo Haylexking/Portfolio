@@ -1,5 +1,4 @@
-@import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@800,500,700,400,900&f[]=satoshi@700,500,400&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,400;0,500;1,400&display=swap');
+/* Fonts loaded non-blocking via app/layout.tsx */
 
 /* ── RESET ────────────────────────────────────────────── */
 .home-portfolio *, .home-portfolio *::before, .home-portfolio *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -14,8 +13,8 @@ html { scroll-behavior: smooth; }
   --border:      rgba(255,255,255,0.08);
   --border-2:    rgba(255,255,255,0.13);
   --ink:         #f2ede8;
-  --ink-2:       rgba(242,237,232,0.55);
-  --ink-3:       rgba(242,237,232,0.28);
+  --ink-2:       rgba(242,237,232,0.72);
+  --ink-3:       rgba(242,237,232,0.52);
 
   /* Figma exact accents */
   --green:       #72d560;
@@ -26,9 +25,15 @@ html { scroll-behavior: smooth; }
 
   --font-display: 'Cabinet Grotesk', sans-serif;
   --font-body:    'Satoshi', sans-serif;
-  --font-mono:    'DM Mono', monospace;
+  --font-mono:    var(--font-dm-mono, 'DM Mono', monospace);
   --r:            16px;
   --r-lg:         24px;
+}
+
+.home-portfolio a:focus-visible,
+.home-portfolio button:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
 }
 
 /* ── BASE ─────────────────────────────────────────────── */
@@ -582,8 +587,61 @@ nav.navbar-root.is-light {
   background: linear-gradient(135deg, var(--green-dim) 0%, transparent 60%);
   border-radius: 14px;
 }
-.bc-visual img { width: 100%; height: 100%; object-fit: cover; }
+.bc-visual img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s ease; }
+.bc:hover .bc-visual img { transform: scale(1.03); }
 .bc-visual .emo { font-size: 52px; position: relative; z-index: 1; }
+
+.bc-thumb {
+  width: 100%;
+  height: 132px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  margin-bottom: 16px;
+  background: rgba(255,255,255,0.03);
+  position: relative;
+}
+.bc-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  transition: transform 0.35s ease;
+}
+.bc:hover .bc-thumb img {
+  transform: scale(1.04);
+}
+
+.bio-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 24px;
+}
+@media (max-width: 640px) {
+  .bio-pillars {
+    grid-template-columns: 1fr;
+  }
+}
+.bio-pillar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+.bio-pillar-t {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--green);
+  margin-bottom: 4px;
+}
+.bio-pillar-d {
+  font-size: 12px;
+  color: var(--ink-2);
+  line-height: 1.5;
+}
 
 /* Info cards in bento */
 .bc-info {

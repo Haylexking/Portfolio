@@ -4,47 +4,73 @@ import { useEffect, useState } from "react"
 import Link from "next/link"
 import Header from "@/components/header"
 import Footer from "@/components/footer"
-import ContactSection from "@/components/contact-section"
 import "@/styles/home.css"
 
 export default function Home() {
   const [openFaq, setOpenFaq] = useState<number | null>(0)
+  const [copiedEmail, setCopiedEmail] = useState(false)
+
+  const handleCopyEmail = () => {
+    if (typeof navigator !== "undefined" && navigator.clipboard) {
+      navigator.clipboard.writeText("alexakerele24@gmail.com")
+      setCopiedEmail(true)
+      setTimeout(() => setCopiedEmail(false), 2200)
+    }
+  }
 
   useEffect(() => {
-    const cursor = document.querySelector('.cursor') as HTMLElement;
-    const ring = document.querySelector('.cursor-ring') as HTMLElement;
-    
-    if (cursor && ring) {
-      const handleMouseMove = (e: MouseEvent) => {
-        cursor.style.left = e.clientX + 'px';
-        cursor.style.top = e.clientY + 'px';
-        setTimeout(() => {
-          if (ring) {
-            ring.style.left = e.clientX + 'px';
-            ring.style.top = e.clientY + 'px';
-          }
-        }, 50);
-      };
-      
-      document.addEventListener('mousemove', handleMouseMove);
+    const cursor = document.querySelector(".cursor") as HTMLElement | null
+    const ring = document.querySelector(".cursor-ring") as HTMLElement | null
+
+    let mouseX = 0
+    let mouseY = 0
+    let ringX = 0
+    let ringY = 0
+    let rafId = 0
+
+    const handleMouseMove = (e: MouseEvent) => {
+      mouseX = e.clientX
+      mouseY = e.clientY
+      if (cursor) {
+        cursor.style.left = `${mouseX}px`
+        cursor.style.top = `${mouseY}px`
+      }
     }
 
-    const obs = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if (e.isIntersecting) { 
-          e.target.classList.add('on'); 
-          obs.unobserve(e.target); 
-        }
-      });
-    }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
-    
-    document.querySelectorAll('.rv').forEach(el => obs.observe(el));
+    const animateRing = () => {
+      ringX += (mouseX - ringX) * 0.16
+      ringY += (mouseY - ringY) * 0.16
+      if (ring) {
+        ring.style.left = `${ringX}px`
+        ring.style.top = `${ringY}px`
+      }
+      rafId = requestAnimationFrame(animateRing)
+    }
 
-    // Cleanup
+    const isFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches
+    if (cursor && ring && isFinePointer) {
+      document.addEventListener("mousemove", handleMouseMove)
+      rafId = requestAnimationFrame(animateRing)
+    }
+
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add("on")
+            obs.unobserve(e.target)
+          }
+        })
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
+    )
+
+    document.querySelectorAll(".rv").forEach((el) => obs.observe(el))
+
     return () => {
-       // @ts-ignore
-       if (cursor && ring) document.removeEventListener('mousemove', window.handleMouseMove || (() => {}));
-       obs.disconnect();
+      document.removeEventListener("mousemove", handleMouseMove)
+      if (rafId) cancelAnimationFrame(rafId)
+      obs.disconnect()
     }
   }, [])
 
@@ -164,7 +190,7 @@ export default function Home() {
       <div className="sec-eyebrow">Selected Work</div>
       <h2 className="sec-heading">Projects that <span className="ghost">shipped.</span></h2>
     </div>
-    <a href="/work" className="view-all">All projects ↗</a>
+    <Link href="/work" className="view-all">All projects ↗</Link>
   </div>
 
   <div className="bento rv d1">
@@ -198,6 +224,9 @@ export default function Home() {
     <Link href="/work/onamini" className="bc bc-side-top">
       <div className="bc-body" style={{ justifyContent: "space-between" }}>
         <div>
+          <div className="bc-thumb">
+            <img src="/images/onamini-mockup.png" alt="Onamini AI Gig Marketplace UI" loading="lazy" />
+          </div>
           <span className="bc-type green">UI/UX Case Study · 2024</span>
           <div className="bc-num">02 —</div>
           <div className="bc-title">Onamini</div>
@@ -232,6 +261,9 @@ export default function Home() {
     <Link href="/work/dammys-daycare" className="bc bc-sm-1">
       <div className="bc-body" style={{ justifyContent: "space-between" }}>
         <div>
+          <div className="bc-thumb">
+            <img src="/dammys-hero.png" alt="Dammy's Daycare Website Preview" loading="lazy" />
+          </div>
           <span className="bc-type yellow">Landing Page · 2025</span>
           <div className="bc-num">04 —</div>
           <div className="bc-title">Dammy's Daycare</div>
@@ -289,6 +321,20 @@ export default function Home() {
       <div className="about-eyebrow">Who I am</div>
       <h2 className="about-h">Where <span className="ghost">science</span><br/>meets design.</h2>
       <p className="about-p">I&apos;m a biochemist turned product designer — I approach digital interfaces the same way I approach complex metabolic systems: with empirical rigour, hypothesis testing, and an obsession with how things actually function under real constraints. Not just how they look.</p>
+      <div className="bio-pillars">
+        <div className="bio-pillar">
+          <div className="bio-pillar-t">01 · Hypothesis-Driven</div>
+          <div className="bio-pillar-d">Treating UX flows as testable experiments validated by data before shipping.</div>
+        </div>
+        <div className="bio-pillar">
+          <div className="bio-pillar-t">02 · Systems Thinking</div>
+          <div className="bio-pillar-d">Structuring atomic design systems &amp; multi-role IA that scale cleanly.</div>
+        </div>
+        <div className="bio-pillar">
+          <div className="bio-pillar-t">03 · Behavioral UX</div>
+          <div className="bio-pillar-d">Designing habit loops and trust cues that lift activation &amp; retention.</div>
+        </div>
+      </div>
       <div className="about-chips">
         <span className="a-chip">Figma</span>
         <span className="a-chip">Notion</span>
@@ -423,8 +469,11 @@ export default function Home() {
     <p className="cta-sub">Whether you're building from scratch or untangling an existing product — let's make something worth remembering.</p>
     <div className="cta-actions">
       <a href="mailto:alexakerele24@gmail.com" className="btn-glow">Start a conversation →</a>
+      <button type="button" onClick={handleCopyEmail} className="btn-glass" aria-label="Copy email address">
+        {copiedEmail ? "Email Copied ✓" : "Copy Email"}
+      </button>
       <a href="https://www.linkedin.com/in/alexanderakerele" target="_blank" rel="noopener noreferrer" className="btn-glass">LinkedIn Profile ↗</a>
-      <a href="https://drive.google.com/file/d/19FNWhoxPL1cFg6tGDUYwHIH8Oz80onug/view?usp=sharing" target="_blank" className="btn-glass">Download Résumé</a>
+      <a href="https://drive.google.com/file/d/19FNWhoxPL1cFg6tGDUYwHIH8Oz80onug/view?usp=sharing" target="_blank" rel="noopener noreferrer" className="btn-glass">Download Résumé</a>
     </div>
   </div>
 </section>

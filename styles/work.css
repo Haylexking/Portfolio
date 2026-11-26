@@ -1,5 +1,4 @@
-@import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@800,500,700,400,900&f[]=satoshi@700,500,400&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,400;0,500;1,400&display=swap');
+/* Fonts loaded non-blocking via app/layout.tsx */
 
 .portfolio-page {
   font-family: 'Satoshi', sans-serif;
@@ -28,8 +27,8 @@
   --border:      rgba(255,255,255,0.08);
   --border-2:    rgba(255,255,255,0.13);
   --ink:         #f2ede8;
-  --ink-2:       rgba(242,237,232,0.55);
-  --ink-3:       rgba(242,237,232,0.28);
+  --ink-2:       rgba(242,237,232,0.72);
+  --ink-3:       rgba(242,237,232,0.52);
   --green:       #72d560;
   --green-glow:  rgba(114,213,96,0.18);
   --green-dim:   rgba(114,213,96,0.08);
@@ -37,9 +36,15 @@
   --yellow-glow: rgba(255,199,39,0.14);
   --font-display: 'Cabinet Grotesk', sans-serif;
   --font-body:    'Satoshi', sans-serif;
-  --font-mono:    'DM Mono', monospace;
+  --font-mono:    var(--font-dm-mono, 'DM Mono', monospace);
   --r: 16px;
   --r-lg: 24px;
+}
+
+.portfolio-page a:focus-visible,
+.portfolio-page button:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
 }
 
 /* ── CURSOR ── */
@@ -268,8 +273,11 @@
   font-family: var(--font-mono); font-size: 11px;
   text-transform: uppercase; letter-spacing: 0.1em;
   color: var(--ink-3); background: none; border: 1px solid transparent;
-  padding: 8px 18px; border-radius: 100px; cursor: none;
+  padding: 8px 18px; border-radius: 100px; cursor: pointer;
   white-space: nowrap; transition: all .2s;
+}
+@media (hover: hover) and (pointer: fine) {
+  .portfolio-page .filter-btn { cursor: none; }
 }
 .portfolio-page .filter-btn:hover { color: var(--ink-2); border-color: var(--border); }
 .portfolio-page .filter-btn.active {
