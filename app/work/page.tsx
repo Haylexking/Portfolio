@@ -63,7 +63,7 @@ const projectsData = [
     link: "/work/lockedin",
     linkText: "View Case Study ↗",
     emo: "🔒",
-    img: "/images/haylex-imagery.png",
+    img: "/images/lockedin/preview.png",
     cats: ["case-study", "mobile"],
     size: "pc-sm"
   },

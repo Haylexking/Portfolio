@@ -3,28 +3,199 @@
 import Header from "@/components/header"
 import Footer from "@/components/footer"
 import Link from "next/link"
-import { useEffect } from "react"
+import { useEffect, useState } from "react"
 import "@/styles/lockedin.css"
 
+type ScreenItem = {
+    id: string
+    num: string
+    label: string
+    title: string
+    desc: string
+    img: string
+    category: "onboarding" | "focus" | "gamification" | "community"
+}
+
+const KEY_SCREENS: ScreenItem[] = [
+    {
+        id: "onboarding-industry",
+        num: "01 — Onboarding",
+        label: "Onboarding",
+        title: "Industry-First Personalisation",
+        desc: "Capturing industry upfront (Tech, Marketing, Literature, Fashion, Art, Sport) enables smarter accountability partner matching from the very first session.",
+        img: "/images/lockedin/onboarding-industry.png",
+        category: "onboarding",
+    },
+    {
+        id: "onboarding-avatar",
+        num: "02 — Identity Setup",
+        label: "Onboarding",
+        title: "Expressive Avatar & Focus Mode",
+        desc: "Users customize how accountability partners see them during camera-off sessions and choose their default Focus Level (PluggedIn vs. Unplugged).",
+        img: "/images/lockedin/onboarding-avatar.png",
+        category: "onboarding",
+    },
+    {
+        id: "home-dashboard",
+        num: "03 — Home Dashboard",
+        label: "Core Focus",
+        title: "Streaks & One-Tap Lock In",
+        desc: "Daily Challenge lock streaks, quick Partner/Solo session cards, upcoming sprints, and a center green Lock CTA keep momentum one tap away.",
+        img: "/images/lockedin/home-dashboard.png",
+        category: "focus",
+    },
+    {
+        id: "sessions-instant",
+        num: "04 — Instant Session",
+        label: "Core Focus",
+        title: "Smart Defaults, Zero Friction",
+        desc: "25 min, 45 min, 1 hr, and custom duration tiles eliminate decision fatigue so users enter a focus block in under 3 seconds.",
+        img: "/images/lockedin/sessions-instant.png",
+        category: "focus",
+    },
+    {
+        id: "sessions-properties",
+        num: "05 — Session Config",
+        label: "Core Focus",
+        title: "Structured Cadence & Breaks",
+        desc: "Clean bottom-sheet controls let users set session counts and break intervals (e.g., 15 mins) without leaving their flow.",
+        img: "/images/lockedin/sessions-properties.png",
+        category: "focus",
+    },
+    {
+        id: "war-room-group",
+        num: "06 — The War Room (Group)",
+        label: "Core Focus",
+        title: "Presence Without Pressure",
+        desc: "Live multi-partner focus grid with subtle audio waveforms, Creator badges, and mute states—so you feel supported without being distracted.",
+        img: "/images/lockedin/war-room-group.png",
+        category: "focus",
+    },
+    {
+        id: "war-room-solo",
+        num: "07 — Solo Focus View",
+        label: "Core Focus",
+        title: "Deep Work & Camera Accountability",
+        desc: "Full-bleed partner/solo video focus view with ambient music toggle, minimal controls, and scroll-to-browse accountability partners.",
+        img: "/images/lockedin/war-room-solo.png",
+        category: "focus",
+    },
+    {
+        id: "in-session-chat",
+        num: "08 — In-Session Chat",
+        label: "Core Focus",
+        title: "Low-Friction Async Check-Ins",
+        desc: "A slide-up In-Session Message sheet with quick status presets ('I'm Active') lets partners coordinate silently without breaking audio focus.",
+        img: "/images/lockedin/in-session-chat.png",
+        category: "focus",
+    },
+    {
+        id: "war-room-break",
+        num: "09 — Break Timer",
+        label: "Core Focus",
+        title: "Guided Recovery & Re-Entry",
+        desc: "A dedicated Break Time countdown with hourglass visual and clear Leave/Resume actions prevents breaks from turning into lost afternoons.",
+        img: "/images/lockedin/war-room-break.png",
+        category: "focus",
+    },
+    {
+        id: "session-reward",
+        num: "10 — Variable Reward",
+        label: "Gamification",
+        title: "Post-Session Reinforcement",
+        desc: "Gamification collapses during focus and resurfaces at completion with celebratory points and a Goal Gradient nudge toward 2× Alpha Zone multipliers.",
+        img: "/images/lockedin/session-reward.png",
+        category: "gamification",
+    },
+    {
+        id: "leaderboard",
+        num: "11 — Leaderboard",
+        label: "Gamification",
+        title: "Competition Meets Context",
+        desc: "Global Rank podium with country flags, live rank deltas (+4, -1, +3), and your own rank pinned at the bottom to sustain goal-gradient motivation.",
+        img: "/images/lockedin/leaderboard.png",
+        category: "gamification",
+    },
+    {
+        id: "badges",
+        num: "12 — Badges & Milestones",
+        label: "Gamification",
+        title: "Progressive Mastery System",
+        desc: "Tiered hexagonal and shield badges (Starter, Innovator, Streak Master) celebrate consistency while silhouetted locked slots invite exploration.",
+        img: "/images/lockedin/badges.png",
+        category: "gamification",
+    },
+    {
+        id: "notifications",
+        num: "13 — Smart Notifications",
+        label: "Gamification",
+        title: "Empathetic Retention Loops",
+        desc: "Weekly Reviews, 'Strong comeback' nudges, milestone alerts, and swipe-to-delete management keep re-engagement supportive rather than guilt-inducing.",
+        img: "/images/lockedin/notifications.png",
+        category: "gamification",
+    },
+    {
+        id: "explore-sessions",
+        num: "14 — Explore",
+        label: "Community",
+        title: "Live Community Discovery",
+        desc: "Searchable live and upcoming sessions with industry tags, active locker counts, and 1-tap Join or Copy Link sharing.",
+        img: "/images/lockedin/explore-sessions.png",
+        category: "community",
+    },
+    {
+        id: "profile",
+        num: "15 — Profile & Utilities",
+        label: "Community",
+        title: "Visible Mastery & Streak Pride",
+        desc: "Points, country rank, 10-day streak counter, badge shelf, and direct access to Wallet, History, and Notifications in one clean hub.",
+        img: "/images/lockedin/profile.png",
+        category: "community",
+    },
+    {
+        id: "merch-store",
+        num: "16 — Merch Store",
+        label: "Community",
+        title: "Real-World Rewards Economy",
+        desc: "An in-app Merch Store bridges digital focus points with tangible brand identity—rewarding top Lockers with exclusive LockedIN gear.",
+        img: "/images/lockedin/merch-store.png",
+        category: "community",
+    },
+]
+
 export default function LockedInCaseStudy() {
+    const [screenFilter, setScreenFilter] = useState<"all" | ScreenItem["category"]>("all")
+    const [lightboxScreen, setLightboxScreen] = useState<{ img: string; title: string; desc: string } | null>(null)
+
     useEffect(() => {
-        // Scroll reveal animation matching original HTML
-        const reveals = document.querySelectorAll('.reveal');
+        const reveals = document.querySelectorAll('.reveal')
         const observer = new IntersectionObserver((entries) => {
             entries.forEach((entry) => {
                 if (entry.isIntersecting) {
                     setTimeout(() => {
-                        entry.target.classList.add('visible');
-                    }, 80);
-                    observer.unobserve(entry.target);
+                        entry.target.classList.add('visible')
+                    }, 60)
+                    observer.unobserve(entry.target)
                 }
-            });
-        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+            })
+        }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' })
 
-        reveals.forEach(el => observer.observe(el));
+        reveals.forEach(el => observer.observe(el))
 
-        return () => observer.disconnect();
-    }, []);
+        return () => observer.disconnect()
+    }, [screenFilter])
+
+    useEffect(() => {
+        const handleKeyDown = (e: KeyboardEvent) => {
+            if (e.key === "Escape") setLightboxScreen(null)
+        }
+        window.addEventListener("keydown", handleKeyDown)
+        return () => window.removeEventListener("keydown", handleKeyDown)
+    }, [])
+
+    const visibleScreens = screenFilter === "all"
+        ? KEY_SCREENS
+        : KEY_SCREENS.filter(s => s.category === screenFilter)
 
     return (
         <div className="lockedin-page">
@@ -61,89 +232,53 @@ export default function LockedInCaseStudy() {
                         </div>
                     </div>
 
-                    {/* Visual Mockup Strip */}
+                    {/* Real App Showcase Strip */}
                     <div className="hero-visual reveal">
-                        <div className="hero-visual-inner">
-                            {/* Onboarding Card */}
-                            <div className="mockup-card">
-                                <div className="mockup-card-header">
-                                    <div className="dot dot-r"></div>
-                                    <div className="dot dot-y"></div>
-                                    <div className="dot dot-g"></div>
+                        <div className="real-hero-showcase">
+                            <button
+                                type="button"
+                                className="real-hero-phone"
+                                onClick={() => setLightboxScreen({
+                                    img: "/images/lockedin/home-dashboard.png",
+                                    title: "Home Dashboard",
+                                    desc: "Daily lock streaks, Partner & Solo session cards, and one-tap Lock In CTA."
+                                })}
+                            >
+                                <div className="real-hero-phone-bezel">
+                                    <img src="/images/lockedin/home-dashboard.png" alt="LockedIn Home Dashboard Screen" />
                                 </div>
-                                <div className="mockup-body">
-                                    <div className="mockup-label">ONBOARDING</div>
-                                    <div className="mockup-title">Pick your field</div>
-                                    <div className="mockup-chips">
-                                        <span className="mockup-chip active">Design</span>
-                                        <span className="mockup-chip inactive">Engineering</span>
-                                        <span className="mockup-chip inactive">Business</span>
-                                    </div>
-                                    <div className="mockup-cta">Lock in now →</div>
-                                </div>
-                            </div>
+                                <span className="real-hero-caption">01 · Home &amp; Streaks</span>
+                            </button>
 
-                            {/* War Room Card */}
-                            <div className="mockup-card">
-                                <div className="mockup-card-header">
-                                    <div className="dot dot-r"></div>
-                                    <div className="dot dot-y"></div>
-                                    <div className="dot dot-g"></div>
+                            <button
+                                type="button"
+                                className="real-hero-phone featured"
+                                onClick={() => setLightboxScreen({
+                                    img: "/images/lockedin/war-room-group.png",
+                                    title: "The War Room",
+                                    desc: "Live multi-partner focus session with audio waveforms, Creator badge, and distraction-free controls."
+                                })}
+                            >
+                                <div className="real-hero-phone-bezel">
+                                    <img src="/images/lockedin/war-room-group.png" alt="LockedIn War Room Group Focus Screen" />
                                 </div>
-                                <div className="mockup-body">
-                                    <div className="mockup-label">WAR ROOM</div>
-                                    <div className="mockup-timer">
-                                        <div className="mockup-timer-num">24:38</div>
-                                    </div>
-                                    <div className="mockup-progress">
-                                        <div className="mockup-progress-fill"></div>
-                                    </div>
-                                    <div className="mockup-row">
-                                        <div className="mockup-avatar">🧑🏾</div>
-                                        <div className="mockup-name">Daniel W.</div>
-                                        <div className="mockup-badge">Active</div>
-                                    </div>
-                                </div>
-                            </div>
+                                <span className="real-hero-caption">02 · The War Room</span>
+                            </button>
 
-                            {/* Leaderboard Card */}
-                            <div className="mockup-card">
-                                <div className="mockup-card-header">
-                                    <div className="dot dot-r"></div>
-                                    <div className="dot dot-y"></div>
-                                    <div className="dot dot-g"></div>
+                            <button
+                                type="button"
+                                className="real-hero-phone"
+                                onClick={() => setLightboxScreen({
+                                    img: "/images/lockedin/leaderboard.png",
+                                    title: "Global Leaderboard",
+                                    desc: "Top-3 podium, country flags, live rank deltas, and pinned personal rank."
+                                })}
+                            >
+                                <div className="real-hero-phone-bezel">
+                                    <img src="/images/lockedin/leaderboard.png" alt="LockedIn Global Leaderboard Screen" />
                                 </div>
-                                <div className="mockup-body">
-                                    <div className="mockup-label">LEADERBOARD</div>
-                                    <div className="mockup-title">Weekly Rankings</div>
-                                    <div className="mockup-leaderboard">
-                                        <div className="lb-row">
-                                            <div className="lb-rank top">🥇</div>
-                                            <div className="lb-avatar">🧑🏻</div>
-                                            <div className="lb-name">Olu_is here</div>
-                                            <div className="lb-score">500K ⚡</div>
-                                        </div>
-                                        <div className="lb-row">
-                                            <div className="lb-rank">🥈</div>
-                                            <div className="lb-avatar">👩🏽</div>
-                                            <div className="lb-name">Kemi</div>
-                                            <div className="lb-score">400K ⚡</div>
-                                        </div>
-                                        <div className="lb-row">
-                                            <div className="lb-rank">🥉</div>
-                                            <div className="lb-avatar">🧑🏿</div>
-                                            <div className="lb-name">Chidi</div>
-                                            <div className="lb-score">300K ⚡</div>
-                                        </div>
-                                        <div className="lb-row highlighted">
-                                            <div className="lb-rank">07</div>
-                                            <div className="lb-avatar">😎</div>
-                                            <div className="lb-name">You</div>
-                                            <div className="lb-score">120K ⚡</div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
+                                <span className="real-hero-caption">03 · Leaderboard</span>
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -291,231 +426,58 @@ export default function LockedInCaseStudy() {
                 <div className="container-wide">
                     <div className="container">
                         <div className="reveal">
-                            <span className="section-tag">Key Screens</span>
+                            <span className="section-tag">Key Screens · Real App UI</span>
                             <h2>Every screen is a behavioural decision.</h2>
-                            <p>Each flow was designed with a specific psychological principle in mind — not just aesthetics, but how interface shapes user behaviour.</p>
+                            <p>Explore the actual high-fidelity iOS screens designed in Figma — click any screen to inspect it at full resolution.</p>
+
+                            <div className="screen-filter-bar" role="tablist" aria-label="Filter screens by user flow">
+                                {[
+                                    { key: "all", label: "All 16 Screens" },
+                                    { key: "onboarding", label: "Onboarding" },
+                                    { key: "focus", label: "Core Focus" },
+                                    { key: "gamification", label: "Gamification & Retention" },
+                                    { key: "community", label: "Community & Merch" },
+                                ].map((tab) => (
+                                    <button
+                                        key={tab.key}
+                                        type="button"
+                                        role="tab"
+                                        aria-selected={screenFilter === tab.key}
+                                        className={`screen-filter-btn ${screenFilter === tab.key ? "active" : ""}`}
+                                        onClick={() => setScreenFilter(tab.key as "all" | ScreenItem["category"])}
+                                    >
+                                        {tab.label}
+                                    </button>
+                                ))}
+                            </div>
                         </div>
                     </div>
 
                     <div className="screen-grid reveal">
-                        {/* Onboarding */}
-                        <div className="screen-item">
-                            <div className="screen-preview">
-                                <div className="phone-frame">
-                                    <div className="phone-notch"></div>
-                                    <div className="phone-screen">
-                                        <div className="onboard-logo">LockedIN 🔒</div>
-                                        <div className="onboard-headline">What's your<br/>work field?</div>
-                                        <div className="onboard-sub">We'll match you with right accountability partners.</div>
-                                        <div className="onboard-industry">
-                                            <span className="onboard-chip active">Design</span>
-                                            <span className="onboard-chip inactive">Engineering</span>
-                                            <span className="onboard-chip inactive">Business</span>
-                                            <span className="onboard-chip inactive">Students</span>
-                                            <span className="onboard-chip inactive">Creatives</span>
-                                            <span className="onboard-chip inactive">Finance</span>
-                                        </div>
-                                        <div className="onboard-cta">Continue →</div>
+                        {visibleScreens.map((screen) => (
+                            <div key={screen.id} className="screen-item">
+                                <button
+                                    type="button"
+                                    className="real-screen-preview"
+                                    onClick={() => setLightboxScreen({
+                                        img: screen.img,
+                                        title: screen.title,
+                                        desc: screen.desc,
+                                    })}
+                                    aria-label={`Inspect ${screen.title} screen full size`}
+                                >
+                                    <div className="real-screen-bezel">
+                                        <img src={screen.img} alt={`LockedIn — ${screen.title}`} loading="lazy" />
                                     </div>
+                                    <span className="real-screen-zoom-hint">Zoom ↗</span>
+                                </button>
+                                <div className="screen-info">
+                                    <div className="screen-num">{screen.num}</div>
+                                    <h3>{screen.title}</h3>
+                                    <p>{screen.desc}</p>
                                 </div>
                             </div>
-                            <div className="screen-info">
-                                <div className="screen-num">01 — Onboarding</div>
-                                <h3>Industry-First Personalisation</h3>
-                                <p>Capturing industry upfront enables smarter partner matching from very first session. Progressive disclosure keeps flow lightweight.</p>
-                            </div>
-                        </div>
-
-                        {/* Home */}
-                        <div className="screen-item">
-                            <div className="screen-preview">
-                                <div className="phone-frame">
-                                    <div className="phone-notch"></div>
-                                    <div className="phone-screen">
-                                        <div className="home-greeting">Welcome back 👋</div>
-                                        <div className="home-name">Olu_is here</div>
-                                        <div className="home-buttons">
-                                            <div className="home-btn primary">+ Create Session</div>
-                                            <div className="home-btn secondary">🔒 Join</div>
-                                        </div>
-                                        <div className="home-section-label">On-going Sessions · 1,000 active</div>
-                                        <div className="home-session-card">
-                                            <div className="home-session-title">Product Sprint ⚡️</div>
-                                            <div className="home-session-meta">
-                                                <span className="home-tag">Creatives</span>
-                                                <span className="home-meta-text">10 mins · 1hr · 20 lockers</span>
-                                            </div>
-                                        </div>
-                                        <div className="home-session-card">
-                                            <div className="home-session-title">Deep Work Block 🧠</div>
-                                            <div className="home-session-meta">
-                                                <span className="home-tag">Engineering</span>
-                                                <span className="home-meta-text">25 mins · 2hr · 8 lockers</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div className="screen-info">
-                                <div className="screen-num">02 — Home Page</div>
-                                <h3>Social Proof at a Glance</h3>
-                                <p>Live session counts and active locker numbers create real-time FOMO. The primary CTA is always one tap away — no friction to starting.</p>
-                            </div>
-                        </div>
-
-                        {/* War Room */}
-                        <div className="screen-item">
-                            <div className="screen-preview">
-                                <div className="phone-frame">
-                                    <div className="phone-notch"></div>
-                                    <div className="phone-screen">
-                                        <div className="warroom-timer-label">Focus Session · Product Sprint</div>
-                                        <div className="warroom-timer">24:38</div>
-                                        <div className="warroom-progress-wrap">
-                                            <div className="warroom-progress-fill"></div>
-                                        </div>
-                                        <div className="warroom-partners">
-                                            <div className="partner-chip">
-                                                <div className="partner-chip-avatar">🧑🏾</div>
-                                                <div className="partner-chip-name">Daniel</div>
-                                                <div className="partner-chip-status"></div>
-                                            </div>
-                                            <div className="partner-chip">
-                                                <div className="partner-chip-avatar">👩🏽</div>
-                                                <div className="partner-chip-name">Kemi</div>
-                                                <div className="partner-chip-status"></div>
-                                            </div>
-                                            <div className="partner-chip">
-                                                <div className="partner-chip-avatar">🧑🏿</div>
-                                                <div className="partner-chip-name">Chidi</div>
-                                                <div className="partner-chip-status" style={{background:'rgba(255,255,255,0.2)'}}></div>
-                                            </div>
-                                        </div>
-                                        <div className="warroom-break-btn">Go on Break</div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div className="screen-info">
-                                <div className="screen-num">03 — The War Room</div>
-                                <h3>Presence Without Pressure</h3>
-                                <p>Partner presence indicators are subtle but reassuring — you know you&apos;re not alone without being distracted. The timer dominates. Everything else supports.</p>
-                            </div>
-                        </div>
-
-                        {/* Leaderboard */}
-                        <div className="screen-item">
-                            <div className="screen-preview">
-                                <div className="phone-frame">
-                                    <div className="phone-notch"></div>
-                                    <div className="phone-screen">
-                                        <div className="lb-phone-header">
-                                            Leaderboard
-                                            <span className="lb-phone-header-tag">WEEKLY</span>
-                                        </div>
-                                        <div className="lb-phone-tabs">
-                                            <div className="lb-tab active">Daily</div>
-                                            <div className="lb-tab inactive">Weekly</div>
-                                            <div className="lb-tab inactive">All-time</div>
-                                        </div>
-                                        <div className="lb-phone-row">
-                                            <div className="lb-phone-rank gold">🥇</div>
-                                            <div className="lb-phone-avatar">🧑🏻</div>
-                                            <div className="lb-phone-name">Olu_is here</div>
-                                            <div className="lb-phone-score">500K ⚡</div>
-                                        </div>
-                                        <div className="lb-phone-row">
-                                            <div className="lb-phone-rank silver">🥈</div>
-                                            <div className="lb-phone-avatar">👩🏽</div>
-                                            <div className="lb-phone-name">Kemi</div>
-                                            <div className="lb-phone-score">400K ⚡</div>
-                                        </div>
-                                        <div className="lb-phone-row">
-                                            <div className="lb-phone-rank bronze">🥉</div>
-                                            <div className="lb-phone-avatar">🧑🏿</div>
-                                            <div className="lb-phone-name">Chidi</div>
-                                            <div className="lb-phone-score">300K ⚡</div>
-                                        </div>
-                                        <div className="lb-phone-row highlighted">
-                                            <div className="lb-phone-rank">07</div>
-                                            <div className="lb-phone-avatar">😎</div>
-                                            <div className="lb-phone-name">You</div>
-                                            <div className="lb-phone-score">120K ⚡</div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div className="screen-info">
-                                <div className="screen-num">04 — Leaderboard</div>
-                                <h3>Competition Meets Context</h3>
-                                <p>Daily, weekly, and all-time tabs let users find their competitive frame. Your own rank is always visible — goal gradient effect keeps users pushing.</p>
-                            </div>
-                        </div>
-
-                        {/* Sessions Page */}
-                        <div className="screen-item">
-                            <div className="screen-preview">
-                                <div className="phone-frame">
-                                    <div className="phone-notch"></div>
-                                    <div className="phone-screen">
-                                        <div className="home-greeting">Sessions</div>
-                                        <div className="session-duration-tabs">
-                                            <div className="session-tab active">SOLO</div>
-                                            <div className="session-tab inactive">PARTNER</div>
-                                            <div className="session-tab inactive">GROUP</div>
-                                        </div>
-                                        <div className="home-section-label">Configure</div>
-                                        <div className="session-config-box">
-                                            <div className="session-config-title">DURATION</div>
-                                            <div className="duration-chips">
-                                                <span className="duration-chip active">25 min</span>
-                                                <span className="duration-chip inactive">45 min</span>
-                                                <span className="duration-chip inactive">1 hr</span>
-                                            </div>
-                                        </div>
-                                        <div className="session-start-btn">Start Session 🔒</div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div className="screen-info">
-                                <div className="screen-num">05 — Sessions</div>
-                                <h3>Smart Defaults, Zero Friction</h3>
-                                <p>25 minutes is pre-selected. Users can go deeper if they want, but default gets them started in seconds. Smart defaults reduce decision fatigue.</p>
-                            </div>
-                        </div>
-
-                        {/* Call Room / Explore combined */}
-                        <div className="screen-item">
-                            <div className="screen-preview">
-                                <div className="phone-frame">
-                                    <div className="phone-notch"></div>
-                                    <div className="phone-screen">
-                                        <div className="home-greeting">Explore</div>
-                                        <div className="explore-search">
-                                            <span className="explore-search-icon">🔍</span>
-                                            <span className="explore-search-text">Search sessions, people...</span>
-                                        </div>
-                                        <div className="home-section-label">Trending now</div>
-                                        <div className="explore-grid">
-                                            <div className="explore-card">
-                                                <div className="explore-title">Design Sprint 🎨</div>
-                                                <div className="explore-count">142 active</div>
-                                                <div className="explore-join-btn">Join</div>
-                                            </div>
-                                            <div className="explore-card">
-                                                <div className="explore-title">Dev Focus 💻</div>
-                                                <div className="explore-count">98 active</div>
-                                                <div className="explore-join-btn inactive">Join</div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div className="screen-info">
-                                <div className="screen-num">06 — Explore</div>
-                                <h3>Community at Scale</h3>
-                                <p>Live session discovery with industry filters lets users find their tribe. Real-time counts make community feel alive and worth joining.</p>
-                            </div>
-                        </div>
+                        ))}
                     </div>
                 </div>
             </section>
@@ -564,6 +526,133 @@ export default function LockedInCaseStudy() {
                 </div>
             </section>
 
+            {/* MONETIZATION & CREATOR ECONOMY */}
+            <section>
+                <div className="container">
+                    <div className="reveal">
+                        <span className="section-tag">Monetization &amp; Creator Economy</span>
+                        <h2>Designing a sustainable business model into the UX.</h2>
+                        <p>Great consumer products don&apos;t bolt monetization on as an afterthought. We designed a two-sided value engine: a frictionless <strong>LockedIn Plus+</strong> subscription for power users and a <strong>Creator Wallet</strong> so mentors and study hosts can monetize paid focus rooms.</p>
+                    </div>
+
+                    <div className="eco-grid reveal">
+                        <div className="eco-card">
+                            <button
+                                type="button"
+                                className="real-screen-preview"
+                                onClick={() => setLightboxScreen({
+                                    img: "/images/lockedin/session-options.png",
+                                    title: "Tiered Session Creation Sheet",
+                                    desc: "Contextual upsell inside the natural session creation flow: Instant Session, Schedule Session, and Premium Paid Session (LockedIn Plus+)."
+                                })}
+                            >
+                                <div className="real-screen-bezel">
+                                    <img src="/images/lockedin/session-options.png" alt="LockedIn Session Creation Options" loading="lazy" />
+                                </div>
+                                <span className="real-screen-zoom-hint">Zoom ↗</span>
+                            </button>
+                            <div className="eco-body">
+                                <span className="eco-pill">Contextual Upsell</span>
+                                <h3>Natural Upgrade Trigger</h3>
+                                <p>Instead of disruptive popups, Premium Session hosting appears right alongside Instant and Scheduled sessions with a clear &ldquo;Most Popular&rdquo; value cue.</p>
+                            </div>
+                        </div>
+
+                        <div className="eco-card">
+                            <button
+                                type="button"
+                                className="real-screen-preview"
+                                onClick={() => setLightboxScreen({
+                                    img: "/images/lockedin/subscription.png",
+                                    title: "LockedIn Plus+ Paywall",
+                                    desc: "High-contrast green paywall highlighting a risk-free 14-day trial, $10/month pricing, and 4 core unlocked capabilities."
+                                })}
+                            >
+                                <div className="real-screen-bezel">
+                                    <img src="/images/lockedin/subscription.png" alt="LockedIn Plus+ Subscription Screen" loading="lazy" />
+                                </div>
+                                <span className="real-screen-zoom-hint">Zoom ↗</span>
+                            </button>
+                            <div className="eco-body">
+                                <span className="eco-pill">SaaS Conversion</span>
+                                <h3>LockedIn Plus+ ($10/mo)</h3>
+                                <p>A risk-free 14-day trial lowers commitment anxiety while a 2×2 benefit grid communicates exact unlocks: advanced scheduling, custom durations, and monetization.</p>
+                            </div>
+                        </div>
+
+                        <div className="eco-card">
+                            <button
+                                type="button"
+                                className="real-screen-preview"
+                                onClick={() => setLightboxScreen({
+                                    img: "/images/lockedin/wallet.png",
+                                    title: "Creator Wallet & Payout Ledger",
+                                    desc: "Transparent balance display, one-tap Withdraw & Add Bank actions, and timestamped Earning History for paid session hosts."
+                                })}
+                            >
+                                <div className="real-screen-bezel">
+                                    <img src="/images/lockedin/wallet.png" alt="LockedIn Creator Wallet Screen" loading="lazy" />
+                                </div>
+                                <span className="real-screen-zoom-hint">Zoom ↗</span>
+                            </button>
+                            <div className="eco-body">
+                                <span className="eco-pill">Creator Retention</span>
+                                <h3>Integrated Creator Wallet</h3>
+                                <p>Hosts running paid accountability sprints can track available earnings, connect bank accounts, and withdraw directly inside the app with full payout history.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            {/* WEB LANDING PAGE & ACQUISITION */}
+            <section>
+                <div className="container">
+                    <div className="reveal">
+                        <span className="section-tag">Web Landing Page &amp; Acquisition</span>
+                        <h2>Turning visitors into 5,000+ waitlist Lockers.</h2>
+                        <p>To validate demand ahead of mobile launch, we designed a conversion-focused marketing landing page (&ldquo;Like Minds. One Mission.&rdquo;) pairing live product UI with warm, illustrated accountability cards and direct iOS/Android download CTAs.</p>
+                    </div>
+
+                    <div
+                        className="web-showcase-frame reveal"
+                        role="button"
+                        tabIndex={0}
+                        onClick={() => setLightboxScreen({
+                            img: "/images/lockedin/preview.png",
+                            title: "LockedIN — Web Landing Page Hero",
+                            desc: "Marketing site designed to communicate shared accountability in under 3 seconds and drive App Store, Google Play, and waitlist signups."
+                        })}
+                        onKeyDown={(e) => {
+                            if (e.key === "Enter" || e.key === " ") {
+                                e.preventDefault()
+                                setLightboxScreen({
+                                    img: "/images/lockedin/preview.png",
+                                    title: "LockedIN — Web Landing Page Hero",
+                                    desc: "Marketing site designed to communicate shared accountability in under 3 seconds and drive App Store, Google Play, and waitlist signups."
+                                })
+                            }
+                        }}
+                    >
+                        <div className="web-showcase-bar">
+                            <div className="web-showcase-dots">
+                                <span className="dot dot-r"></span>
+                                <span className="dot dot-y"></span>
+                                <span className="dot dot-g"></span>
+                            </div>
+                            <span className="web-showcase-url">lockedin.app</span>
+                            <span style={{ fontFamily: "var(--font-mono)", fontSize: "10px", color: "rgba(247,247,245,0.45)" }}>Click to zoom ↗</span>
+                        </div>
+                        <img
+                            src="/images/lockedin/preview.png"
+                            alt="LockedIN Web Landing Page — Like Minds. One Mission."
+                            className="web-showcase-img"
+                            loading="lazy"
+                        />
+                    </div>
+                </div>
+            </section>
+
             {/* DESIGN SYSTEM */}
             <section>
                 <div className="container">
@@ -578,38 +667,38 @@ export default function LockedInCaseStudy() {
                             <h3>Color Palette</h3>
                             <div className="color-swatches">
                                 <div className="swatch-row">
-                                    <div className="swatch" style={{background:'#2E5BFF'}}></div>
+                                    <div className="swatch" style={{background:'#0D8A00'}}></div>
                                     <div className="swatch-info">
-                                        <div className="swatch-name">Primary Blue</div>
-                                        <div className="swatch-hex">#2E5BFF — Trust & Professionalism</div>
+                                        <div className="swatch-name">LockedIn Green</div>
+                                        <div className="swatch-hex">#0D8A00 — Primary Actions &amp; Active Focus</div>
                                     </div>
                                 </div>
                                 <div className="swatch-row">
-                                    <div className="swatch" style={{background:'#00E676'}}></div>
+                                    <div className="swatch" style={{background:'#D8F0D4', border:'1px solid #b9e2b3'}}></div>
                                     <div className="swatch-info">
-                                        <div className="swatch-name">Electric Green</div>
-                                        <div className="swatch-hex">#00E676 — Gamification Highlights</div>
+                                        <div className="swatch-name">Soft Mint</div>
+                                        <div className="swatch-hex">#D8F0D4 — Selected Chips &amp; Calm Surfaces</div>
                                     </div>
                                 </div>
                                 <div className="swatch-row">
-                                    <div className="swatch" style={{background:'#0e0e0e',border:'1px solid #333'}}></div>
+                                    <div className="swatch" style={{background:'#FCD34D'}}></div>
                                     <div className="swatch-info">
-                                        <div className="swatch-name">Deep Black</div>
-                                        <div className="swatch-hex">#0E0E0E — Focus Backgrounds</div>
+                                        <div className="swatch-name">Reward Gold</div>
+                                        <div className="swatch-hex">#FCD34D — Streaks, Crowns &amp; Milestones</div>
                                     </div>
                                 </div>
                                 <div className="swatch-row">
-                                    <div className="swatch" style={{background:'#f7f7f5',border:'1px solid #e8e8e4'}}></div>
+                                    <div className="swatch" style={{background:'#F7F7F5',border:'1px solid #e8e8e4'}}></div>
                                     <div className="swatch-info">
-                                        <div className="swatch-name">Off White</div>
-                                        <div className="swatch-hex">#F7F7F5 — Light Surfaces</div>
+                                        <div className="swatch-name">Clean Canvas</div>
+                                        <div className="swatch-hex">#F7F7F5 — Low-Glare Mobile Surfaces</div>
                                     </div>
                                 </div>
                                 <div className="swatch-row">
-                                    <div className="swatch" style={{background:'#696363'}}></div>
+                                    <div className="swatch" style={{background:'#1E1E1E'}}></div>
                                     <div className="swatch-info">
-                                        <div className="swatch-name">Muted Text</div>
-                                        <div className="swatch-hex">#696363 — Body Copy</div>
+                                        <div className="swatch-name">Charcoal Ink</div>
+                                        <div className="swatch-hex">#1E1E1E — High-Contrast Typography</div>
                                     </div>
                                 </div>
                             </div>
@@ -623,25 +712,36 @@ export default function LockedInCaseStudy() {
                                 <div className="type-sample-body">Manrope — approachable, highly readable for body copy across all screen sizes.</div>
                                 <div className="type-sample-label" style={{marginTop:'4px',marginBottom:'8px'}}>Body — Approachable, Readable</div>
                                 <div className="type-sample-mono">IBM Plex Mono — 24:38</div>
-                                <div className="type-sample-label">Timer/Stats — Precision & Urgency</div>
+                                <div className="type-sample-label">Timer/Stats — Precision &amp; Urgency</div>
                                 <div className="design-token-example">
                                     <div className="design-token-label">Design Token Example</div>
-                                    <pre className="design-token-code">--color-primary: #2E5BFF;
---color-success: #00E676;
---spacing-unit: 4px;
---border-radius-sm: 4px;</pre>
+                                    <pre className="design-token-code">--color-primary: #0D8A00;
+--color-mint: #D8F0D4;
+--color-reward: #FCD34D;
+--spacing-unit: 4px;</pre>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    {/* Mascot note */}
+                    {/* Mascot note with Real Guided Tutorial Screen */}
                     <div className="mascot-block reveal">
                         <div className="mascot-grid">
-                            <div className="mascot-icon">🦊</div>
+                            <button
+                                type="button"
+                                className="mascot-phone-preview"
+                                onClick={() => setLightboxScreen({
+                                    img: "/images/lockedin/home-mascot-tutorial.png",
+                                    title: "Locke — Guided Onboarding Tutorial",
+                                    desc: "Locke walks new users through the Home Screen, daily challenges, and focus sessions with friendly coaching."
+                                })}
+                                aria-label="View Locke mascot onboarding tutorial screen"
+                            >
+                                <img src="/images/lockedin/home-mascot-tutorial.png" alt="LockedIn Mascot Guided Tutorial Screen" loading="lazy" />
+                            </button>
                             <div className="mascot-content">
-                                <h3>Locke & Keyra — The Mascot System</h3>
-                                <p>Two characters were designed to embody the product&apos;s dual nature. <strong>Locke</strong> (human guide) represents the 75% — expertise, structure, guidance. <strong>Keyra</strong> (fox companion) represents the 25% — energy, celebration, delight. Together they appear at key emotional moments: onboarding, session completion, streak milestones — creating genuine connection without undermining focus.</p>
+                                <h3>Locke &amp; Keyra — The Mascot System</h3>
+                                <p>Two characters were designed to embody the product&apos;s dual nature. <strong>Locke</strong> (disciplined warrior guide, shown in the onboarding walkthrough) represents the 75% — expertise, structure, and coaching. <strong>Keyra</strong> represents the 25% — energy, celebration, and delight. Together they appear at key emotional moments: first-time walkthroughs, session completion, and streak milestones — creating genuine connection without undermining focus.</p>
                             </div>
                         </div>
                     </div>
@@ -806,6 +906,39 @@ export default function LockedInCaseStudy() {
             </div>
 
             <Footer />
+
+            {/* Fullscreen Screen Lightbox */}
+            {lightboxScreen && (
+                <div
+                    className="screen-lightbox"
+                    role="dialog"
+                    aria-modal="true"
+                    aria-label={lightboxScreen.title}
+                    onClick={() => setLightboxScreen(null)}
+                >
+                    <button
+                        type="button"
+                        className="screen-lightbox-close"
+                        onClick={() => setLightboxScreen(null)}
+                    >
+                        Close ✕
+                    </button>
+                    <div
+                        className="screen-lightbox-inner"
+                        onClick={(e) => e.stopPropagation()}
+                    >
+                        <img
+                            src={lightboxScreen.img}
+                            alt={lightboxScreen.title}
+                            className="screen-lightbox-img"
+                        />
+                        <div className="screen-lightbox-meta">
+                            <h4>{lightboxScreen.title}</h4>
+                            <p>{lightboxScreen.desc}</p>
+                        </div>
+                    </div>
+                </div>
+            )}
         </div>
     )
 }

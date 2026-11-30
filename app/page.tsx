@@ -244,6 +244,9 @@ export default function Home() {
     <Link href="/work/lockedin" className="bc bc-side-bot">
       <div className="bc-body" style={{ justifyContent: "space-between" }}>
         <div>
+          <div className="bc-thumb">
+            <img src="/images/lockedin/preview.png" alt="LockedIn Mobile App & Web Preview" loading="lazy" />
+          </div>
           <span className="bc-type">UI/UX Case Study · 2025</span>
           <div className="bc-num">03 —</div>
           <div className="bc-title">LockedIn</div>
