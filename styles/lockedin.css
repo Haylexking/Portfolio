@@ -1589,6 +1589,7 @@
       aspect-ratio: 9 / 19.5;
       object-fit: cover;
       object-position: top;
+      background: #f7f7f5;
     }
 
     .real-hero-caption {
@@ -1669,6 +1670,7 @@
       aspect-ratio: 9 / 19.5;
       object-fit: cover;
       object-position: top;
+      background: #f7f7f5;
     }
 
     .real-screen-zoom-hint {
@@ -1706,6 +1708,7 @@
       width: 100%;
       display: block;
       border-radius: 20px;
+      background: #f7f7f5;
     }
 
     /* Fullscreen Lightbox */
