@@ -74,7 +74,7 @@ export default function OnaminiCaseStudy() {
 
           {/* Headline */}
           <h1 className="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-slate-900 mb-6 leading-[1.08] max-w-4xl font-title">
-            Onamini — Designing trust &amp; speed into an{" "}
+            Onamini: Designing trust &amp; speed into an{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#5E17EB] to-purple-600">
               AI gig ecosystem.
             </span>
@@ -149,7 +149,7 @@ export default function OnaminiCaseStudy() {
               The Two-Sided Trust Deficit in Remote Work
             </h2>
             <p className="text-base text-slate-600 mt-2 max-w-2xl font-body">
-              Through 32 qualitative interviews across hiring managers and vetted freelancers, we identified that the core friction in modern gig platforms was not finding candidates—it was the cognitive burden of evaluating credibility and the terror of scope creep.
+              Through 32 qualitative interviews across hiring managers and vetted freelancers, we identified that the core friction in modern gig platforms was not finding candidates. Instead, it was the cognitive burden of evaluating credibility and the constant fear of scope creep.
             </p>
           </div>
 
@@ -250,7 +250,7 @@ export default function OnaminiCaseStudy() {
                 <span className="onamini-dot bg-amber-400" />
                 <span className="onamini-dot bg-emerald-400" />
                 <span className="text-xs font-mono text-slate-500 font-medium ml-2">
-                  app.onamini.com/talent/overview — Full Viewport (4224 × 2595)
+                  app.onamini.com/talent/overview · Full Viewport (4224 × 2595)
                 </span>
               </div>
               <div className="flex items-center gap-2">
@@ -434,7 +434,7 @@ export default function OnaminiCaseStudy() {
                 <div className="p-3 bg-white rounded-xl border border-purple-100 text-xs space-y-1.5">
                   <div className="flex justify-between text-slate-500">
                     <span>Suggested Hourly Bracket:</span>
-                    <span className="font-bold text-slate-900">$65 — $95 / hr</span>
+                    <span className="font-bold text-slate-900">$65 to $95 / hr</span>
                   </div>
                   <div className="flex justify-between text-slate-500">
                     <span>Estimated Match Velocity:</span>

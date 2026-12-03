@@ -77,11 +77,11 @@ export default function Home() {
   const faqs = [
     {
       q: "What services do you offer?",
-      a: "End-to-end product design — UX research, information architecture, wireframing, prototyping, high-fidelity UI, design systems, and developer handoff. I also do UX strategy consulting and design coaching.",
+      a: "I offer end-to-end product design, covering UX research, information architecture, wireframing, prototyping, high-fidelity UI, design systems, and developer handoff. I also provide UX strategy consulting and design coaching.",
     },
     {
       q: "Can you work on short and long-term projects?",
-      a: "Yes — from rapid 4-week sprints to multi-month engagements. Short projects get sprint-focused execution; longer ones get deeper research, iteration, and system-building.",
+      a: "Yes, from rapid 4-week sprints to multi-month engagements. Short projects get sprint-focused execution, while longer ones allow for deeper research, iteration, and system-building.",
     },
     {
       q: "What's your availability right now?",
@@ -89,7 +89,7 @@ export default function Home() {
     },
     {
       q: "How do you approach a new project?",
-      a: "I start with understanding — not wireframes. Business goal, user context, constraints first. Then Discover → Define → Design → Deliver, with testing woven throughout.",
+      a: "I start with understanding, not wireframes. Business goals, user context, and constraints come first, followed by Discover, Define, Design, and Deliver with testing woven throughout.",
     },
     {
       q: "How do I get in touch?",
@@ -195,12 +195,12 @@ export default function Home() {
 
   <div className="bento rv d1">
 
-    {/* Tradestack — featured */}
+    {/* Tradestack (featured) */}
     <div className="bc bc-featured">
       <div className="bc-body" style={{ display: "grid", gridTemplateColumns: "1.1fr 0.9fr", gap: "24px", alignItems: "center" }}>
         <div>
           <span className="bc-type green">Fintech Platform · 2025</span>
-          <div className="bc-num">01 —</div>
+          <div className="bc-num">01</div>
           <div className="bc-title">Tradestack</div>
           <p className="bc-desc">West African fintech platform for instant crypto liquidation (BTC, ETH, USDT to Naira), gift card trading, and cross-border China factory pre-orders. End-to-end product design across web and mobile.</p>
           <div className="bc-tags">
@@ -220,7 +220,7 @@ export default function Home() {
       </div>
     </div>
 
-    {/* Onamini — side top */}
+    {/* Onamini (side top) */}
     <Link href="/work/onamini" className="bc bc-side-top">
       <div className="bc-body" style={{ justifyContent: "space-between" }}>
         <div>
@@ -228,7 +228,7 @@ export default function Home() {
             <img src="/images/onamini-mockup.png" alt="Onamini AI Gig Marketplace UI" loading="lazy" />
           </div>
           <span className="bc-type green">UI/UX Case Study · 2024</span>
-          <div className="bc-num">02 —</div>
+          <div className="bc-num">02</div>
           <div className="bc-title">Onamini</div>
           <p className="bc-desc">AI-powered gig marketplace. Multi-role journeys, trust-first verification, and smart escrow.</p>
           <div className="bc-tags">
@@ -240,7 +240,7 @@ export default function Home() {
       </div>
     </Link>
 
-    {/* LockedIn — side bot */}
+    {/* LockedIn (side bot) */}
     <Link href="/work/lockedin" className="bc bc-side-bot">
       <div className="bc-body" style={{ justifyContent: "space-between" }}>
         <div>
@@ -248,9 +248,9 @@ export default function Home() {
             <img src="/images/lockedin/preview.png" alt="LockedIn Mobile App & Web Preview" loading="lazy" />
           </div>
           <span className="bc-type">UI/UX Case Study · 2025</span>
-          <div className="bc-num">03 —</div>
+          <div className="bc-num">03</div>
           <div className="bc-title">LockedIn</div>
-          <p className="bc-desc">Gamified productivity — 91% session completion. 42% W4 retention.</p>
+          <p className="bc-desc">Gamified productivity app achieving 91% session completion and 42% week-4 retention.</p>
           <div className="bc-tags">
             <span className="bc-tag">Mobile</span>
             <span className="bc-tag">Gamification</span>
@@ -260,7 +260,7 @@ export default function Home() {
       </div>
     </Link>
 
-    {/* Dammy's Daycare — sm-1 */}
+    {/* Dammy's Daycare (sm-1) */}
     <Link href="/work/dammys-daycare" className="bc bc-sm-1">
       <div className="bc-body" style={{ justifyContent: "space-between" }}>
         <div>
@@ -268,20 +268,20 @@ export default function Home() {
             <img src="/dammys-hero.png" alt="Dammy's Daycare Website Preview" loading="lazy" />
           </div>
           <span className="bc-type yellow">Landing Page · 2025</span>
-          <div className="bc-num">04 —</div>
+          <div className="bc-num">04</div>
           <div className="bc-title">Dammy's Daycare</div>
-          <p className="bc-desc">Trust-first childcare website — closing the gap between parent anxiety and daycare credibility.</p>
+          <p className="bc-desc">A trust-first childcare website that closes the gap between parent anxiety and daycare credibility.</p>
         </div>
         <span className="bc-link">View Project ↗</span>
       </div>
     </Link>
 
-    {/* Personal ATS — featured card in bento */}
+    {/* Personal ATS (featured card in bento) */}
     <Link href="/work/ats" className="bc bc-sm-2">
       <div className="bc-body" style={{ justifyContent: "space-between" }}>
         <div>
           <span className="bc-type green">AI Platform · 2026</span>
-          <div className="bc-num">05 —</div>
+          <div className="bc-num">05</div>
           <div className="bc-title">Personal ATS</div>
           <p className="bc-desc">Recruiter-grade resume matching &amp; optimization engine with 3-pass scoring and multi-model LLM reasoning.</p>
           <div className="bc-tags" style={{ marginTop: "10px" }}>
@@ -323,7 +323,7 @@ export default function Home() {
     <div className="rv">
       <div className="about-eyebrow">Who I am</div>
       <h2 className="about-h">Where <span className="ghost">science</span><br/>meets design.</h2>
-      <p className="about-p">I&apos;m a biochemist turned product designer — I approach digital interfaces the same way I approach complex metabolic systems: with empirical rigour, hypothesis testing, and an obsession with how things actually function under real constraints. Not just how they look.</p>
+      <p className="about-p">I&apos;m a biochemist turned product designer who approaches digital interfaces the same way I approach complex metabolic systems: with empirical rigour, hypothesis testing, and an obsession with how things actually function under real constraints, not just how they look.</p>
       <div className="bio-pillars">
         <div className="bio-pillar">
           <div className="bio-pillar-t">01 · Hypothesis-Driven</div>
@@ -356,7 +356,7 @@ export default function Home() {
       </div>
       <div className="glass-row">
         <div className="gr-label">Education</div>
-        <div className="gr-val">BTech Biochemistry — FUTA 2024</div>
+        <div className="gr-val">BTech Biochemistry, FUTA (2024)</div>
       </div>
       <div className="glass-row">
         <div className="gr-label">Experience</div>
@@ -386,7 +386,7 @@ export default function Home() {
       <div className="svc-n">01</div>
       <span className="svc-ico">🔬</span>
       <div className="svc-t">Product Design</div>
-      <p className="svc-d">End-to-end UX/UI — research, information architecture, wireframing, prototyping, and high-fidelity screens built for real users.</p>
+      <p className="svc-d">End-to-end UX and UI design covering research, information architecture, wireframing, prototyping, and high-fidelity screens built for real users.</p>
     </div>
     <div className="svc-card">
       <div className="svc-n">02</div>
@@ -411,27 +411,27 @@ export default function Home() {
   <div className="proc-grid rv d1">
     <div className="proc-step">
       <div className="pbar"><div className="pbar-f" style={{ width: "100%" }}></div></div>
-      <div className="p-n">01 — Discover</div>
+      <div className="p-n">01 · Discover</div>
       <div className="p-t">Understand deeply</div>
-      <p className="p-d">User interviews, competitive audits, heuristic reviews. I don't design assumptions — I design evidence.</p>
+      <p className="p-d">User interviews, competitive audits, and heuristic reviews. I don&apos;t design from assumptions; I design from evidence.</p>
     </div>
     <div className="proc-step">
       <div className="pbar"><div className="pbar-f" style={{ width: "75%" }}></div></div>
-      <div className="p-n">02 — Define</div>
+      <div className="p-n">02 · Define</div>
       <div className="p-t">Frame the right problem</div>
       <p className="p-d">Synthesising research into sharp opportunity statements, journey maps, and validated problem definitions.</p>
     </div>
     <div className="proc-step">
       <div className="pbar"><div className="pbar-f" style={{ width: "50%" }}></div></div>
-      <div className="p-n">03 — Design</div>
+      <div className="p-n">03 · Design</div>
       <div className="p-t">Explore, build, test</div>
-      <p className="p-d">Rapid sketching to high-fidelity. Usability testing throughout — not just at the end.</p>
+      <p className="p-d">From rapid sketching to high-fidelity prototypes, with usability testing woven throughout rather than left until the end.</p>
     </div>
     <div className="proc-step">
       <div className="pbar"><div className="pbar-f" style={{ width: "25%" }}></div></div>
-      <div className="p-n">04 — Deliver</div>
+      <div className="p-n">04 · Deliver</div>
       <div className="p-t">Ship and iterate</div>
-      <p className="p-d">Developer handoff, design QA, post-launch analytics. The work stops when users succeed.</p>
+      <p className="p-d">Developer handoff, design QA, and post-launch analytics. The work stops when users succeed.</p>
     </div>
   </div>
 </section>
@@ -442,7 +442,7 @@ export default function Home() {
     <div className="faq-sticky rv">
       <div className="sec-eyebrow">FAQs</div>
       <h2 className="faq-h">Questions<br/>people ask.</h2>
-      <p className="faq-sub">Everything you need to know before we work together — answered directly.</p>
+      <p className="faq-sub">Everything you need to know before we work together, answered directly.</p>
       <a href="mailto:alexakerele24@gmail.com" className="faq-btn-link">Ask me directly →</a>
     </div>
     <div className="faq-list rv d1">
@@ -469,7 +469,7 @@ export default function Home() {
   <div className="cta-inner rv">
     <div className="cta-label">Let's build something</div>
     <h2 className="cta-h">Got a project<br/>in <span className="green">mind?</span></h2>
-    <p className="cta-sub">Whether you're building from scratch or untangling an existing product — let's make something worth remembering.</p>
+    <p className="cta-sub">Whether you&apos;re building from scratch or untangling an existing product, let&apos;s make something worth remembering.</p>
     <div className="cta-actions">
       <a href="mailto:alexakerele24@gmail.com" className="btn-glow">Start a conversation →</a>
       <button type="button" onClick={handleCopyEmail} className="btn-glass" aria-label="Copy email address">

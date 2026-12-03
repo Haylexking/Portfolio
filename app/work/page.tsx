@@ -73,7 +73,7 @@ const projectsData = [
     name: "Dammy's Daycare",
     type: "Landing Page",
     typeClass: "yellow",
-    desc: "Trust-first childcare website — closing the gap between parent anxiety and daycare credibility.",
+    desc: "A trust-first childcare website that closes the gap between parent anxiety and daycare credibility.",
     tags: ["Web Design", "Responsive"],
     link: "/work/dammys-daycare",
     linkText: "View Project ↗",
@@ -118,7 +118,7 @@ const projectsData = [
 
 const skillsData = [
   { ico: "🔭", title: "User Research", desc: "User interviews, surveys, and usability testing to understand needs deeply before touching a single frame.", size: "sk-4" },
-  { ico: "🔲", title: "Wireframing & Prototyping", desc: "From lo-fi sketches to interactive high-fidelity prototypes — testing ideas before they cost anything to build.", size: "sk-4" },
+  { ico: "🔲", title: "Wireframing & Prototyping", desc: "From lo-fi sketches to interactive high-fidelity prototypes, testing ideas before they cost anything to build.", size: "sk-4" },
   { ico: "🗺️", title: "Information Architecture", desc: "Structuring and organising content so users always know where they are and what to do next.", size: "sk-4" },
   { ico: "✨", title: "Interaction Design", desc: "Designing micro-interactions and flows that feel effortless and encourage engagement.", size: "sk-3" },
   { ico: "🎨", title: "Visual Design", desc: "Typography, colour theory, and composition that make interfaces both beautiful and functional.", size: "sk-3" },
@@ -225,7 +225,7 @@ export default function PortfolioPage() {
               </h1>
             </div>
             <div className="wh-bottom rv d1">
-              <p className="wh-desc">7 curated flagship projects. 5+ years. 6 industries. Every project documents real decisions, real constraints, and real outcomes — putting quality and craft first.</p>
+              <p className="wh-desc">7 curated flagship projects. 5+ years. 6 industries. Every project documents real decisions, real constraints, and real outcomes, putting quality and craft first.</p>
               <div className="wh-stats">
                 <div className="ws">
                   <div className="ws-n">7</div>

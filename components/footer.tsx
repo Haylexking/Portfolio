@@ -28,7 +28,7 @@ export default function Footer() {
           LinkedIn
         </a>
       </div>
-      <span className="f-copy">© {new Date().getFullYear()} Alexander Akerele — All rights reserved.</span>
+      <span className="f-copy">© {new Date().getFullYear()} Alexander Akerele. All rights reserved.</span>
     </footer>
   )
 }

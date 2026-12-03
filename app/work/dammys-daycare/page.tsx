@@ -18,7 +18,7 @@ export default function DammysDaycareCaseStudy() {
               </p>
             </div>
             <h1 className="text-[clamp(2.25rem,6vw,4rem)] font-bold leading-[1.08] tracking-tight text-neutral-900 mb-6">
-              Dammy's Daycare —<br />
+              Dammy&apos;s Daycare:<br />
               <span className="text-[#5ABFF2]">Building Trust Through</span>
               <br />
               Thoughtful Web Design
@@ -127,7 +127,7 @@ export default function DammysDaycareCaseStudy() {
               </h2>
               <p className="mt-4 text-neutral-500 text-lg max-w-2xl leading-relaxed">
                 Parents searching for daycare services often face poorly
-                designed websites that lack essential information—creating
+                designed websites that lack essential information, creating
                 uncertainty and making it harder to trust a provider.
               </p>
             </div>
@@ -251,7 +251,7 @@ export default function DammysDaycareCaseStudy() {
                 </strong>{" "}
                 was to create a website that feels safe, welcoming, and
                 trustworthy while presenting information in a clear and
-                accessible way — bridging the emotional gap between a parent's
+                accessible way, bridging the emotional gap between a parent's
                 concern and a daycare's credibility.
               </p>
             </div>
@@ -439,7 +439,7 @@ export default function DammysDaycareCaseStudy() {
                 </div>
                 <p className="text-neutral-600 leading-relaxed">
                   Parents looking for a safe and reliable daycare for their
-                  children — typically conducting research on mobile devices,
+                  children, typically conducting research on mobile devices,
                   often under time pressure, and making emotionally significant
                   decisions.
                 </p>
@@ -595,7 +595,7 @@ export default function DammysDaycareCaseStudy() {
                     </h3>
                     <p className="text-neutral-600 leading-relaxed">
                       Many parents browse websites on their phones, making
-                      mobile responsiveness a critical part of the design — not
+                      mobile responsiveness a critical part of the design, not
                       an afterthought.
                     </p>
                   </div>
@@ -616,7 +616,7 @@ export default function DammysDaycareCaseStudy() {
               </h2>
               <p className="mt-4 text-neutral-500 text-lg max-w-2xl leading-relaxed">
                 To make navigation simple and intuitive, the website structure
-                was organized into clear sections — ensuring parents can quickly
+                was organized into clear sections so parents can quickly
                 find information without unnecessary complexity.
               </p>
             </div>
@@ -667,7 +667,7 @@ export default function DammysDaycareCaseStudy() {
                 </div>
                 <p className="mt-8 text-sm text-neutral-500 leading-relaxed max-w-lg">
                   This flat, five-item structure ensures parents can locate the
-                  information they need in a single click — reducing cognitive
+                  information they need in a single click, reducing cognitive
                   load and improving conversion to the contact page.
                 </p>
               </div>
@@ -797,7 +797,7 @@ export default function DammysDaycareCaseStudy() {
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                 <div className="lg:col-span-4 order-2 lg:order-1">
                   <p className="text-xs font-semibold text-neutral-400 uppercase tracking-wider mb-3">
-                    01 — Hero
+                    01 · Hero
                   </p>
                   <h3 className="text-2xl font-bold text-neutral-900 mb-4">
                     Homepage
@@ -814,7 +814,7 @@ export default function DammysDaycareCaseStudy() {
                       <span className="w-3 h-3 rounded-full bg-yellow-300 inline-block"></span>
                       <span className="w-3 h-3 rounded-full bg-green-300 inline-block"></span>
                       <span className="ml-3 text-xs text-neutral-400 font-mono truncate">
-                        dammysdaycare.vercel.app — Homepage
+                        dammysdaycare.vercel.app · Homepage
                       </span>
                     </div>
                     <img
@@ -832,7 +832,7 @@ export default function DammysDaycareCaseStudy() {
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                 <div className="lg:col-span-4 order-2 lg:order-1">
                   <p className="text-xs font-semibold text-neutral-400 uppercase tracking-wider mb-3">
-                    02 — Programs
+                    02 · Programs
                   </p>
                   <h3 className="text-2xl font-bold text-neutral-900 mb-4">
                     Programs Section
@@ -849,7 +849,7 @@ export default function DammysDaycareCaseStudy() {
                       <span className="w-3 h-3 rounded-full bg-yellow-300 inline-block"></span>
                       <span className="w-3 h-3 rounded-full bg-green-300 inline-block"></span>
                       <span className="ml-3 text-xs text-neutral-400 font-mono truncate">
-                        dammysdaycare.vercel.app — Programs Section
+                        dammysdaycare.vercel.app · Programs Section
                       </span>
                     </div>
                     <img
@@ -867,7 +867,7 @@ export default function DammysDaycareCaseStudy() {
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                 <div className="lg:col-span-4 order-2 lg:order-1">
                   <p className="text-xs font-semibold text-neutral-400 uppercase tracking-wider mb-3">
-                    03 — Contact
+                    03 · Contact
                   </p>
                   <h3 className="text-2xl font-bold text-neutral-900 mb-4">
                     Contact Section
@@ -885,7 +885,7 @@ export default function DammysDaycareCaseStudy() {
                       <span className="w-3 h-3 rounded-full bg-yellow-300 inline-block"></span>
                       <span className="w-3 h-3 rounded-full bg-green-300 inline-block"></span>
                       <span className="ml-3 text-xs text-neutral-400 font-mono truncate">
-                        dammysdaycare.vercel.app — Contact Section
+                        dammysdaycare.vercel.app · Contact Section
                       </span>
                     </div>
                     <img
@@ -922,7 +922,7 @@ export default function DammysDaycareCaseStudy() {
                 <p className="text-neutral-600 leading-relaxed">
                   Because parents are making an important decision about their
                   children, the website needed to feel trustworthy and
-                  professional while still being warm and approachable — a
+                  professional while still being warm and approachable, a
                   delicate emotional balance that required careful calibration
                   of color, typography, and imagery.
                 </p>
@@ -933,7 +933,7 @@ export default function DammysDaycareCaseStudy() {
                 </h3>
                 <p className="text-neutral-600 leading-relaxed">
                   Balancing enough information without overwhelming visitors
-                  required careful structuring of content and layout — using
+                  required careful structuring of content and layout, using
                   progressive disclosure, clear visual hierarchy, and concise
                   copywriting to guide parents through the decision-making
                   process.
@@ -1071,7 +1071,7 @@ export default function DammysDaycareCaseStudy() {
               </svg>
               <p className="text-xl font-semibold text-neutral-900 leading-relaxed max-w-2xl">
                 "The result was a modern, responsive website that gives Dammy's
-                Daycare a credible digital presence — helping parents make
+                Daycare a credible digital presence, helping parents make
                 confident decisions and helping the business grow through better
                 first impressions."
               </p>
@@ -1093,7 +1093,7 @@ export default function DammysDaycareCaseStudy() {
               <p>
                 This project highlighted how important emotional trust is when
                 designing for services involving children and families. Good
-                design in this context isn't just about aesthetics — it's about
+                design in this context isn't just about aesthetics; it's about
                 creating a sense of safety and reliability before a single word
                 is read.
               </p>
@@ -1265,8 +1265,8 @@ export default function DammysDaycareCaseStudy() {
         <div className="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-neutral-400">
           <p>
             <span>© {new Date().getFullYear()} </span>
-            <span className="font-medium text-neutral-800">Alexander Akerele — The Biochemist UX</span>
-            <span> — All rights reserved.</span>
+            <span className="font-medium text-neutral-800">Alexander Akerele · The Biochemist UX</span>
+            <span>. All rights reserved.</span>
           </p>
           <div className="flex gap-4">
             <Link href="/work" className="hover:text-neutral-900 transition-colors">Work</Link>

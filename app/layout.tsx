@@ -24,7 +24,7 @@ const dmMono = DM_Mono({
 })
 
 export const metadata: Metadata = {
-  title: "Alexander Akerele — The Biochemist UX | Product Designer",
+  title: "Alexander Akerele | The Biochemist UX, Product Designer",
   description: "Product designer turning complex systems into clear, human experiences. 5+ years shipping Fintech, AI, Mobile, and Web platforms.",
   metadataBase: new URL("https://portfolio-eight-rho-87.vercel.app"),
   authors: [{ name: "Alexander Akerele" }],
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     apple: "/favicon.svg"
   },
   openGraph: {
-    title: "Alexander Akerele — The Biochemist UX | Product Designer",
+    title: "Alexander Akerele | The Biochemist UX, Product Designer",
     description: "Product designer turning complex systems into clear, human experiences. 5+ years shipping Fintech, AI, Mobile, and Web platforms.",
     url: "https://portfolio-eight-rho-87.vercel.app",
     siteName: "Alexander Akerele Portfolio",
@@ -55,7 +55,7 @@ export const metadata: Metadata = {
         url: "/images/haylex-imagery.png",
         width: 1200,
         height: 630,
-        alt: "Alexander Akerele — The Biochemist UX"
+        alt: "Alexander Akerele, The Biochemist UX"
       }
     ],
     locale: "en_US",
@@ -63,7 +63,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Alexander Akerele — The Biochemist UX",
+    title: "Alexander Akerele | The Biochemist UX",
     description: "Product designer turning complex systems into clear, human experiences.",
     images: ["/images/haylex-imagery.png"]
   }

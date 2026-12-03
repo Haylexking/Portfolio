@@ -87,7 +87,7 @@ export default function TradeStackCaseStudy() {
 
           {/* Headline with Craft Typography */}
           <h1 className="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-white mb-6 leading-[1.08] max-w-4xl font-title">
-            TradeStack — Designing a{" "}
+            TradeStack: Designing a{" "}
             <span className="text-[#f4ff6b]">zero-anxiety</span> liquidity engine for Africa.
           </h1>
 
@@ -919,7 +919,7 @@ export default function TradeStackCaseStudy() {
           {/* Testimonial Quote */}
           <div className="ts-card p-8 border-white/10 bg-gradient-to-r from-black/60 to-black/30">
             <p className="text-base sm:text-lg text-[#ededef] italic leading-relaxed mb-4 font-body">
-              &ldquo;Alexander didn&apos;t just design pretty screens—he completely overhauled how our users perceive financial safety. The reduction in customer support tickets regarding fee disputes alone saved our ops team hundreds of hours every month.&rdquo;
+              &ldquo;Alexander didn&apos;t just design pretty screens. He completely overhauled how our users perceive financial safety. The reduction in customer support tickets regarding fee disputes alone saved our ops team hundreds of hours every month.&rdquo;
             </p>
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-full bg-[#f4ff6b] text-black font-bold flex items-center justify-center text-sm">
@@ -946,7 +946,7 @@ export default function TradeStackCaseStudy() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div className="ts-card p-6">
-              <span className="text-xs font-mono text-[#f4ff6b] block mb-2">01 — RESTRAINT</span>
+              <span className="text-xs font-mono text-[#f4ff6b] block mb-2">01 · RESTRAINT</span>
               <h4 className="text-base font-bold text-white mb-2 font-title">
                 Designing for Money is Designing for Fear
               </h4>
@@ -956,7 +956,7 @@ export default function TradeStackCaseStudy() {
             </div>
 
             <div className="ts-card p-6">
-              <span className="text-xs font-mono text-[#f4ff6b] block mb-2">02 — CONTEXT</span>
+              <span className="text-xs font-mono text-[#f4ff6b] block mb-2">02 · CONTEXT</span>
               <h4 className="text-base font-bold text-white mb-2 font-title">
                 Local Realities Dictate UX Decisions
               </h4>
@@ -966,7 +966,7 @@ export default function TradeStackCaseStudy() {
             </div>
 
             <div className="ts-card p-6">
-              <span className="text-xs font-mono text-[#f4ff6b] block mb-2">03 — INTEGRATION</span>
+              <span className="text-xs font-mono text-[#f4ff6b] block mb-2">03 · INTEGRATION</span>
               <h4 className="text-base font-bold text-white mb-2 font-title">
                 Designers Must Understand Settlement Rails
               </h4>

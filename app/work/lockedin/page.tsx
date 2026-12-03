@@ -19,7 +19,7 @@ type ScreenItem = {
 const KEY_SCREENS: ScreenItem[] = [
     {
         id: "onboarding-industry",
-        num: "01 — Onboarding",
+        num: "01 · Onboarding",
         label: "Onboarding",
         title: "Industry-First Personalisation",
         desc: "Capturing industry upfront (Tech, Marketing, Literature, Fashion, Art, Sport) enables smarter accountability partner matching from the very first session.",
@@ -28,7 +28,7 @@ const KEY_SCREENS: ScreenItem[] = [
     },
     {
         id: "onboarding-avatar",
-        num: "02 — Identity Setup",
+        num: "02 · Identity Setup",
         label: "Onboarding",
         title: "Expressive Avatar & Focus Mode",
         desc: "Users customize how accountability partners see them during camera-off sessions and choose their default Focus Level (PluggedIn vs. Unplugged).",
@@ -37,7 +37,7 @@ const KEY_SCREENS: ScreenItem[] = [
     },
     {
         id: "home-dashboard",
-        num: "03 — Home Dashboard",
+        num: "03 · Home Dashboard",
         label: "Core Focus",
         title: "Streaks & One-Tap Lock In",
         desc: "Daily Challenge lock streaks, quick Partner/Solo session cards, upcoming sprints, and a center green Lock CTA keep momentum one tap away.",
@@ -46,7 +46,7 @@ const KEY_SCREENS: ScreenItem[] = [
     },
     {
         id: "sessions-instant",
-        num: "04 — Instant Session",
+        num: "04 · Instant Session",
         label: "Core Focus",
         title: "Smart Defaults, Zero Friction",
         desc: "25 min, 45 min, 1 hr, and custom duration tiles eliminate decision fatigue so users enter a focus block in under 3 seconds.",
@@ -55,7 +55,7 @@ const KEY_SCREENS: ScreenItem[] = [
     },
     {
         id: "sessions-properties",
-        num: "05 — Session Config",
+        num: "05 · Session Config",
         label: "Core Focus",
         title: "Structured Cadence & Breaks",
         desc: "Clean bottom-sheet controls let users set session counts and break intervals (e.g., 15 mins) without leaving their flow.",
@@ -64,16 +64,16 @@ const KEY_SCREENS: ScreenItem[] = [
     },
     {
         id: "war-room-group",
-        num: "06 — The War Room (Group)",
+        num: "06 · The War Room (Group)",
         label: "Core Focus",
         title: "Presence Without Pressure",
-        desc: "Live multi-partner focus grid with subtle audio waveforms, Creator badges, and mute states—so you feel supported without being distracted.",
+        desc: "Live multi-partner focus grid with subtle audio waveforms, Creator badges, and mute states so you feel supported without being distracted.",
         img: "/images/lockedin/war-room-group.png",
         category: "focus",
     },
     {
         id: "war-room-solo",
-        num: "07 — Solo Focus View",
+        num: "07 · Solo Focus View",
         label: "Core Focus",
         title: "Deep Work & Camera Accountability",
         desc: "Full-bleed partner/solo video focus view with ambient music toggle, minimal controls, and scroll-to-browse accountability partners.",
@@ -82,7 +82,7 @@ const KEY_SCREENS: ScreenItem[] = [
     },
     {
         id: "in-session-chat",
-        num: "08 — In-Session Chat",
+        num: "08 · In-Session Chat",
         label: "Core Focus",
         title: "Low-Friction Async Check-Ins",
         desc: "A slide-up In-Session Message sheet with quick status presets ('I'm Active') lets partners coordinate silently without breaking audio focus.",
@@ -91,7 +91,7 @@ const KEY_SCREENS: ScreenItem[] = [
     },
     {
         id: "war-room-break",
-        num: "09 — Break Timer",
+        num: "09 · Break Timer",
         label: "Core Focus",
         title: "Guided Recovery & Re-Entry",
         desc: "A dedicated Break Time countdown with hourglass visual and clear Leave/Resume actions prevents breaks from turning into lost afternoons.",
@@ -100,7 +100,7 @@ const KEY_SCREENS: ScreenItem[] = [
     },
     {
         id: "session-reward",
-        num: "10 — Variable Reward",
+        num: "10 · Variable Reward",
         label: "Gamification",
         title: "Post-Session Reinforcement",
         desc: "Gamification collapses during focus and resurfaces at completion with celebratory points and a Goal Gradient nudge toward 2× Alpha Zone multipliers.",
@@ -109,7 +109,7 @@ const KEY_SCREENS: ScreenItem[] = [
     },
     {
         id: "leaderboard",
-        num: "11 — Leaderboard",
+        num: "11 · Leaderboard",
         label: "Gamification",
         title: "Competition Meets Context",
         desc: "Global Rank podium with country flags, live rank deltas (+4, -1, +3), and your own rank pinned at the bottom to sustain goal-gradient motivation.",
@@ -118,7 +118,7 @@ const KEY_SCREENS: ScreenItem[] = [
     },
     {
         id: "badges",
-        num: "12 — Badges & Milestones",
+        num: "12 · Badges & Milestones",
         label: "Gamification",
         title: "Progressive Mastery System",
         desc: "Tiered hexagonal and shield badges (Starter, Innovator, Streak Master) celebrate consistency while silhouetted locked slots invite exploration.",
@@ -127,7 +127,7 @@ const KEY_SCREENS: ScreenItem[] = [
     },
     {
         id: "notifications",
-        num: "13 — Smart Notifications",
+        num: "13 · Smart Notifications",
         label: "Gamification",
         title: "Empathetic Retention Loops",
         desc: "Weekly Reviews, 'Strong comeback' nudges, milestone alerts, and swipe-to-delete management keep re-engagement supportive rather than guilt-inducing.",
@@ -136,7 +136,7 @@ const KEY_SCREENS: ScreenItem[] = [
     },
     {
         id: "explore-sessions",
-        num: "14 — Explore",
+        num: "14 · Explore",
         label: "Community",
         title: "Live Community Discovery",
         desc: "Searchable live and upcoming sessions with industry tags, active locker counts, and 1-tap Join or Copy Link sharing.",
@@ -145,7 +145,7 @@ const KEY_SCREENS: ScreenItem[] = [
     },
     {
         id: "profile",
-        num: "15 — Profile & Utilities",
+        num: "15 · Profile & Utilities",
         label: "Community",
         title: "Visible Mastery & Streak Pride",
         desc: "Points, country rank, 10-day streak counter, badge shelf, and direct access to Wallet, History, and Notifications in one clean hub.",
@@ -154,10 +154,10 @@ const KEY_SCREENS: ScreenItem[] = [
     },
     {
         id: "merch-store",
-        num: "16 — Merch Store",
+        num: "16 · Merch Store",
         label: "Community",
         title: "Real-World Rewards Economy",
-        desc: "An in-app Merch Store bridges digital focus points with tangible brand identity—rewarding top Lockers with exclusive LockedIN gear.",
+        desc: "An in-app Merch Store bridges digital focus points with tangible brand identity, rewarding top Lockers with exclusive LockedIN gear.",
         img: "/images/lockedin/merch-store.png",
         category: "community",
     },
@@ -208,7 +208,7 @@ export default function LockedInCaseStudy() {
                         UI/UX Case Study
                     </div>
                     <h1 className="reveal">
-                        LockedIn — <span>Focus,</span><br/>Together.
+                        LockedIn: <span>Focus,</span><br/>Together.
                     </h1>
                     <p className="hero-sub reveal">
                         Transforming solitary productivity into a social, gamified experience built on accountability, streaks, and shared momentum.
@@ -292,8 +292,8 @@ export default function LockedInCaseStudy() {
                         <div className="context-grid">
                             <div className="context-body">
                                 <h2>Solitary focus is a broken experience.</h2>
-                                <p>Remote professionals and students are drowning in productivity tools that don&apos;t actually help them stay focused. Pomodoro timers sit ignored. Task lists grow stale. The core issue isn&apos;t method — it&apos;s that working alone removes social accountability that makes us show up.</p>
-                                <p>LockedIn was designed from the ground up to solve this: transform focus from a solitary struggle into a shared, gamified experience where accountability, community, and rewards keep you locked in — session after session.</p>
+                                <p>Remote professionals and students are drowning in productivity tools that don&apos;t actually help them stay focused. Pomodoro timers sit ignored and task lists grow stale. The core issue isn&apos;t the method; it&apos;s that working alone removes the social accountability that makes us show up.</p>
+                                <p>LockedIn was designed from the ground up to solve this by transforming focus from a solitary struggle into a shared, gamified experience where accountability, community, and rewards keep you locked in, session after session.</p>
                             </div>
                             <div className="context-aside">
                                 <div className="detail-row">
@@ -306,7 +306,7 @@ export default function LockedInCaseStudy() {
                                 </div>
                                 <div className="detail-row">
                                     <div className="detail-label">Team</div>
-                                    <div className="detail-value">6 — PM, 2 Devs, Backend, Data</div>
+                                    <div className="detail-value">6 people (PM, 2 Devs, Backend, Data)</div>
                                 </div>
                                 <div className="detail-row">
                                     <div className="detail-label">Platform</div>
@@ -328,7 +328,7 @@ export default function LockedInCaseStudy() {
                     <div className="reveal">
                         <span className="section-tag">The Problem</span>
                         <h2>Why productivity tools keep failing people.</h2>
-                        <p>25 interviews with remote workers and students surfaced a consistent pattern — tools exist, but drive to use them doesn&apos;t.</p>
+                        <p>25 interviews with remote workers and students surfaced a consistent pattern: the tools exist, but the drive to use them doesn&apos;t.</p>
                     </div>
 
                     <div className="stat-row reveal">
@@ -355,7 +355,7 @@ export default function LockedInCaseStudy() {
                         <div className="problem-card">
                             <div className="problem-icon">🎮</div>
                             <h3>No Feedback Loop</h3>
-                            <p>Existing tools don&apos;t reward effort. Completing a session feels same as abandoning it — nothing changes.</p>
+                            <p>Existing tools don&apos;t reward effort. Completing a session feels the same as abandoning it because nothing changes.</p>
                         </div>
                         <div className="problem-card">
                             <div className="problem-icon">😔</div>
@@ -389,7 +389,7 @@ export default function LockedInCaseStudy() {
                     <div className="reveal">
                         <span className="section-tag">Design Process</span>
                         <h2>Four weeks. Zero shortcuts.</h2>
-                        <p>A tight sprint with clear phase gates — each week building on the last, pressure-testing assumptions with real users before advancing.</p>
+                        <p>A tight sprint with clear phase gates, with each week building on the last and pressure-testing assumptions with real users before advancing.</p>
                     </div>
 
                     <div className="phases reveal">
@@ -428,7 +428,7 @@ export default function LockedInCaseStudy() {
                         <div className="reveal">
                             <span className="section-tag">Key Screens · Real App UI</span>
                             <h2>Every screen is a behavioural decision.</h2>
-                            <p>Explore the actual high-fidelity iOS screens designed in Figma — click any screen to inspect it at full resolution.</p>
+                            <p>Explore the actual high-fidelity iOS screens designed in Figma. Click any screen to inspect it at full resolution.</p>
 
                             <div className="screen-filter-bar" role="tablist" aria-label="Filter screens by user flow">
                                 {[
@@ -467,7 +467,7 @@ export default function LockedInCaseStudy() {
                                     aria-label={`Inspect ${screen.title} screen full size`}
                                 >
                                     <div className="real-screen-bezel">
-                                        <img src={screen.img} alt={`LockedIn — ${screen.title}`} loading="lazy" />
+                                        <img src={screen.img} alt={`LockedIn: ${screen.title}`} loading="lazy" />
                                     </div>
                                     <span className="real-screen-zoom-hint">Zoom ↗</span>
                                 </button>
@@ -488,7 +488,7 @@ export default function LockedInCaseStudy() {
                     <div className="reveal">
                         <span className="section-tag">Gamification Architecture</span>
                         <h2>Psychology, not gimmicks.</h2>
-                        <p>Every gamification decision maps to a specific psychological principle. The goal was motivation that sustains — not cheap dopamine hits that burn out.</p>
+                        <p>Every gamification decision maps to a specific psychological principle. The goal was motivation that sustains over time, not cheap dopamine hits that burn out.</p>
                     </div>
 
                     <div className="gami-grid reveal">
@@ -500,12 +500,12 @@ export default function LockedInCaseStudy() {
                         <div className="gami-card">
                             <div className="gami-number">02</div>
                             <h3>Loss Aversion</h3>
-                            <p>Streak protection mechanics make users feel what they&apos;d lose — not just what they&apos;d gain. Losing a 7-day streak hurts more than gaining it felt good.</p>
+                            <p>Streak protection mechanics make users feel what they&apos;d lose, not just what they&apos;d gain. Losing a 7-day streak hurts more than gaining it felt good.</p>
                         </div>
                         <div className="gami-card">
                             <div className="gami-number">03</div>
                             <h3>Social Proof</h3>
-                            <p>Live session counts and real-time leaderboards make community visible. Seeing 1,000 active lockers creates pull — not push.</p>
+                            <p>Live session counts and real-time leaderboards make the community visible. Seeing 1,000 active lockers creates natural pull rather than push.</p>
                         </div>
                         <div className="gami-card">
                             <div className="gami-number">04</div>
@@ -620,7 +620,7 @@ export default function LockedInCaseStudy() {
                         tabIndex={0}
                         onClick={() => setLightboxScreen({
                             img: "/images/lockedin/preview.png",
-                            title: "LockedIN — Web Landing Page Hero",
+                            title: "LockedIN: Web Landing Page Hero",
                             desc: "Marketing site designed to communicate shared accountability in under 3 seconds and drive App Store, Google Play, and waitlist signups."
                         })}
                         onKeyDown={(e) => {
@@ -628,7 +628,7 @@ export default function LockedInCaseStudy() {
                                 e.preventDefault()
                                 setLightboxScreen({
                                     img: "/images/lockedin/preview.png",
-                                    title: "LockedIN — Web Landing Page Hero",
+                                    title: "LockedIN: Web Landing Page Hero",
                                     desc: "Marketing site designed to communicate shared accountability in under 3 seconds and drive App Store, Google Play, and waitlist signups."
                                 })
                             }
@@ -645,7 +645,7 @@ export default function LockedInCaseStudy() {
                         </div>
                         <img
                             src="/images/lockedin/preview.png"
-                            alt="LockedIN Web Landing Page — Like Minds. One Mission."
+                            alt="LockedIN Web Landing Page: Like Minds. One Mission."
                             className="web-showcase-img"
                             loading="lazy"
                         />
@@ -659,7 +659,7 @@ export default function LockedInCaseStudy() {
                     <div className="reveal">
                         <span className="section-tag">Design System</span>
                         <h2>Built to scale.</h2>
-                        <p>An atomic design system spanning tokens, components, organisms, and templates — ensuring consistency across all 9 pages of the app.</p>
+                        <p>An atomic design system spanning tokens, components, organisms, and templates to ensure consistency across all 9 pages of the app.</p>
                     </div>
 
                     <div className="ds-grid reveal">
@@ -670,35 +670,35 @@ export default function LockedInCaseStudy() {
                                     <div className="swatch" style={{background:'#0D8A00'}}></div>
                                     <div className="swatch-info">
                                         <div className="swatch-name">LockedIn Green</div>
-                                        <div className="swatch-hex">#0D8A00 — Primary Actions &amp; Active Focus</div>
+                                        <div className="swatch-hex">#0D8A00 · Primary Actions &amp; Active Focus</div>
                                     </div>
                                 </div>
                                 <div className="swatch-row">
                                     <div className="swatch" style={{background:'#D8F0D4', border:'1px solid #b9e2b3'}}></div>
                                     <div className="swatch-info">
                                         <div className="swatch-name">Soft Mint</div>
-                                        <div className="swatch-hex">#D8F0D4 — Selected Chips &amp; Calm Surfaces</div>
+                                        <div className="swatch-hex">#D8F0D4 · Selected Chips &amp; Calm Surfaces</div>
                                     </div>
                                 </div>
                                 <div className="swatch-row">
                                     <div className="swatch" style={{background:'#FCD34D'}}></div>
                                     <div className="swatch-info">
                                         <div className="swatch-name">Reward Gold</div>
-                                        <div className="swatch-hex">#FCD34D — Streaks, Crowns &amp; Milestones</div>
+                                        <div className="swatch-hex">#FCD34D · Streaks, Crowns &amp; Milestones</div>
                                     </div>
                                 </div>
                                 <div className="swatch-row">
                                     <div className="swatch" style={{background:'#F7F7F5',border:'1px solid #e8e8e4'}}></div>
                                     <div className="swatch-info">
                                         <div className="swatch-name">Clean Canvas</div>
-                                        <div className="swatch-hex">#F7F7F5 — Low-Glare Mobile Surfaces</div>
+                                        <div className="swatch-hex">#F7F7F5 · Low-Glare Mobile Surfaces</div>
                                     </div>
                                 </div>
                                 <div className="swatch-row">
                                     <div className="swatch" style={{background:'#1E1E1E'}}></div>
                                     <div className="swatch-info">
                                         <div className="swatch-name">Charcoal Ink</div>
-                                        <div className="swatch-hex">#1E1E1E — High-Contrast Typography</div>
+                                        <div className="swatch-hex">#1E1E1E · High-Contrast Typography</div>
                                     </div>
                                 </div>
                             </div>
@@ -708,11 +708,11 @@ export default function LockedInCaseStudy() {
                             <h3>Typography System</h3>
                             <div className="type-samples">
                                 <div className="type-sample-headline">Space Grotesk</div>
-                                <div className="type-sample-label">Headlines — Tech-forward, Serious</div>
-                                <div className="type-sample-body">Manrope — approachable, highly readable for body copy across all screen sizes.</div>
-                                <div className="type-sample-label" style={{marginTop:'4px',marginBottom:'8px'}}>Body — Approachable, Readable</div>
-                                <div className="type-sample-mono">IBM Plex Mono — 24:38</div>
-                                <div className="type-sample-label">Timer/Stats — Precision &amp; Urgency</div>
+                                <div className="type-sample-label">Headlines: Tech-forward and serious</div>
+                                <div className="type-sample-body">Manrope is approachable and highly readable for body copy across all screen sizes.</div>
+                                <div className="type-sample-label" style={{marginTop:'4px',marginBottom:'8px'}}>Body: Approachable and readable</div>
+                                <div className="type-sample-mono">IBM Plex Mono · 24:38</div>
+                                <div className="type-sample-label">Timer/Stats: Precision and urgency</div>
                                 <div className="design-token-example">
                                     <div className="design-token-label">Design Token Example</div>
                                     <pre className="design-token-code">--color-primary: #0D8A00;
@@ -732,7 +732,7 @@ export default function LockedInCaseStudy() {
                                 className="mascot-phone-preview"
                                 onClick={() => setLightboxScreen({
                                     img: "/images/lockedin/home-mascot-tutorial.png",
-                                    title: "Locke — Guided Onboarding Tutorial",
+                                    title: "Locke: Guided Onboarding Tutorial",
                                     desc: "Locke walks new users through the Home Screen, daily challenges, and focus sessions with friendly coaching."
                                 })}
                                 aria-label="View Locke mascot onboarding tutorial screen"
@@ -740,8 +740,8 @@ export default function LockedInCaseStudy() {
                                 <img src="/images/lockedin/home-mascot-tutorial.png" alt="LockedIn Mascot Guided Tutorial Screen" loading="lazy" />
                             </button>
                             <div className="mascot-content">
-                                <h3>Locke &amp; Keyra — The Mascot System</h3>
-                                <p>Two characters were designed to embody the product&apos;s dual nature. <strong>Locke</strong> (disciplined warrior guide, shown in the onboarding walkthrough) represents the 75% — expertise, structure, and coaching. <strong>Keyra</strong> represents the 25% — energy, celebration, and delight. Together they appear at key emotional moments: first-time walkthroughs, session completion, and streak milestones — creating genuine connection without undermining focus.</p>
+                                <h3>Locke &amp; Keyra: The Mascot System</h3>
+                                <p>Two characters were designed to embody the product&apos;s dual nature. <strong>Locke</strong> (our disciplined warrior guide, shown in the onboarding walkthrough) represents the 75% serious side: expertise, structure, and coaching. <strong>Keyra</strong> represents the 25% playful side: energy, celebration, and delight. Together they appear at key emotional moments like first-time walkthroughs, session completion, and streak milestones, creating genuine connection without undermining focus.</p>
                             </div>
                         </div>
                     </div>
@@ -754,7 +754,7 @@ export default function LockedInCaseStudy() {
                     <div className="reveal">
                         <span className="section-tag">Usability Testing</span>
                         <h2>Four rounds. Real findings.</h2>
-                        <p>Testing wasn&apos;t a checkbox — it was a continuous feedback loop. Each round surfaced specific issues that drove concrete design changes.</p>
+                        <p>Testing wasn&apos;t a checkbox; it was a continuous feedback loop. Each round surfaced specific issues that drove concrete design changes.</p>
                     </div>
 
                     <div className="testing-rows reveal">
@@ -762,14 +762,14 @@ export default function LockedInCaseStudy() {
                             <div className="testing-label">Critical Issue 01</div>
                             <div className="testing-finding">
                                 <strong>Partner matching was invisible</strong>
-                                <p>40% of users couldn&apos;t find partner matching option during session setup. It was buried as a secondary control. <strong style={{color:'var(--text-primary)'}}>Fix:</strong> Elevated "Find Partner" to a co-primary button alongside "Start Solo" — equal visual weight, clear choice architecture.</p>
+                                <p>40% of users couldn&apos;t find the partner matching option during session setup because it was buried as a secondary control. <strong style={{color:'var(--text-primary)'}}>Fix:</strong> Elevated &ldquo;Find Partner&rdquo; to a co-primary button alongside &ldquo;Start Solo,&rdquo; giving both equal visual weight and clear choice architecture.</p>
                             </div>
                         </div>
                         <div className="testing-row">
                             <div className="testing-label">Critical Issue 02</div>
                             <div className="testing-finding">
                                 <strong>Gamification was undermining focus</strong>
-                                <p>Early prototypes fired too many point notifications during sessions. Users reported feeling distracted by the very system designed to motivate them. <strong style={{color:'var(--text-primary)'}}>Fix:</strong> Introduced "Focus Mode" — gamification elements collapse during active sessions and resurface at completion.</p>
+                                <p>Early prototypes fired too many point notifications during sessions, and users reported feeling distracted by the very system designed to motivate them. <strong style={{color:'var(--text-primary)'}}>Fix:</strong> Introduced &ldquo;Focus Mode,&rdquo; where gamification elements collapse during active sessions and resurface at completion.</p>
                             </div>
                         </div>
                         <div className="testing-row">
@@ -796,7 +796,7 @@ export default function LockedInCaseStudy() {
                     <div className="reveal">
                         <span className="section-tag">Impact & Outcomes</span>
                         <h2>Numbers that validate design.</h2>
-                        <p>Post-testing metrics showed that gamification system worked — when restrained. Engagement numbers exceeded industry benchmarks across the board.</p>
+                        <p>Post-testing metrics showed that the gamification system worked well when kept restrained, with engagement numbers exceeding industry benchmarks across the board.</p>
                     </div>
 
                     <div className="outcomes-grid reveal">
@@ -810,7 +810,7 @@ export default function LockedInCaseStudy() {
                         </div>
                         <div className="outcome-card">
                             <div className="outcome-num">42%</div>
-                            <div className="outcome-desc">week-4 retention — exceptional for productivity apps</div>
+                            <div className="outcome-desc">week-4 retention, an exceptional result for productivity apps</div>
                         </div>
                         <div className="outcome-card">
                             <div className="outcome-num">73%</div>
@@ -866,24 +866,24 @@ export default function LockedInCaseStudy() {
                     <div className="reflection-grid reveal">
                         <div className="reflection-block key">
                             <h3>Key Learning</h3>
-                            <p>Accountability is emotional, not functional. The moment I stopped designing for task completion and started designing for how it <em>feels</em> to be seen and supported — the whole product sharpened. Gamification requires restraint. Too much undermines the very productivity you&apos;re trying to unlock.</p>
+                            <p>Accountability is emotional, not functional. The moment I stopped designing for task completion and started designing for how it <em>feels</em> to be seen and supported, the whole product sharpened. Gamification requires restraint; too much undermines the very productivity you&apos;re trying to unlock.</p>
                         </div>
                         <div className="reflection-block">
                             <h3>What Worked</h3>
-                            <p>Parallel prototyping accelerated decision-making dramatically. The 75/25 design ratio gave the whole team a shared language. And the mascot system turned out to be the most-remembered design element in user testing — proof that emotional design isn&apos;t decoration.</p>
+                            <p>Parallel prototyping accelerated decision-making dramatically. The 75/25 design ratio gave the whole team a shared language, and the mascot system turned out to be the most-remembered design element in user testing, proving that emotional design isn&apos;t just decoration.</p>
                         </div>
                         <div className="reflection-block">
                             <h3>What Was Hard</h3>
-                            <p>Keeping MVP scope tight while exciting ideas kept surfacing. Working within technical constraints. And getting the team aligned on a single vision when everyone had strong product opinions — that&apos;s where design sprint paid off.</p>
+                            <p>Keeping the MVP scope tight while exciting ideas kept surfacing, working within technical constraints, and getting the team aligned on a single vision when everyone had strong product opinions. That&apos;s where the design sprint paid off.</p>
                         </div>
                         <div className="reflection-block key blue">
                             <h3>Future Vision</h3>
-                            <p>AI-powered focus coaching based on session history. Enterprise team management for remote companies. Integration with tools like Notion and Linear. And a deeper wellness layer — focus and wellbeing as one unified system.</p>
+                            <p>AI-powered focus coaching based on session history, enterprise team management for remote companies, integrations with tools like Notion and Linear, and a deeper wellness layer that treats focus and wellbeing as one unified system.</p>
                         </div>
                     </div>
 
                     <div className="philosophy-block final reveal">
-                        <blockquote>"The most effective productivity tools don&apos;t just manage tasks — they understand people."</blockquote>
+                        <blockquote>&ldquo;The most effective productivity tools don&apos;t just manage tasks; they understand people.&rdquo;</blockquote>
                         <span className="philosophy-attribution">LockedIn Design Philosophy</span>
                     </div>
                 </div>

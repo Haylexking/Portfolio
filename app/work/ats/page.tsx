@@ -136,7 +136,7 @@ export default function ATSCaseStudy() {
 
           {/* Headline */}
           <h1 className="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-slate-900 mb-6 leading-[1.08] max-w-4xl font-title">
-            Personal ATS — Designing a{" "}
+            Personal ATS: Designing a{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-600">
               zero-hallucination
             </span>{" "}
@@ -215,7 +215,7 @@ export default function ATSCaseStudy() {
                             : "bg-slate-100 text-slate-600 hover:bg-slate-200"
                         }`}
                       >
-                        {job.company} — {job.title}
+                        {job.company} · {job.title}
                       </button>
                     )
                   })}
@@ -408,7 +408,7 @@ export default function ATSCaseStudy() {
                       </p>
                       <span className="text-[10px] text-amber-700 font-mono block mt-1">
                         {confirmedTier2
-                          ? "✓ Verified by candidate — safe to export"
+                          ? "✓ Verified by candidate and safe to export"
                           : "⚠️ Blocked from resume export until verified"}
                       </span>
                     </div>
@@ -550,7 +550,7 @@ export default function ATSCaseStudy() {
                   1. Master Truth Layer &amp; 8 Industry Lenses
                 </h3>
                 <p className="text-sm text-slate-600 leading-relaxed font-body mb-6">
-                  Candidates working across multiple verticals (Fintech, EdTech, GovTech, HealthTech, AI Platforms) suffer resume drift when maintaining disconnected files. Personal ATS maintains <strong>one canonical ground-truth JSON record</strong> of every verified project and metric. Target resumes are generated as dynamic lens projections—zero contradictions, zero data drift.
+                  Candidates working across multiple verticals (Fintech, EdTech, GovTech, HealthTech, AI Platforms) suffer resume drift when maintaining disconnected files. Personal ATS maintains <strong>one canonical ground-truth JSON record</strong> of every verified project and metric. Target resumes are generated as dynamic lens projections with zero contradictions and zero data drift.
                 </p>
               </div>
 
@@ -694,7 +694,7 @@ export default function ATSCaseStudy() {
                 Designing for Anxiety Means Designing Hard Bounds
               </h3>
               <p className="text-sm text-slate-600 leading-relaxed font-body">
-                Job applications are fraught with high stakes. By providing transparent, deterministic bounds—explaining exactly why a keyword is penalized and proving that the Word document won&apos;t scramble in Workday—we replace submission anxiety with engineering confidence.
+                Job applications are fraught with high stakes. By providing transparent, deterministic bounds that explain exactly why a keyword is penalized and prove the Word document won&apos;t scramble in Workday, we replace submission anxiety with engineering confidence.
               </p>
             </div>
           </div>
